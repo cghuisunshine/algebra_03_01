@@ -1,0 +1,230 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - paragraph [ref=e4]: One-Variable Linear Equations
+      - navigation [ref=e5]:
+        - button "01 One-Variable Linear Equations" [ref=e6] [cursor=pointer]:
+          - generic [ref=e7]: "01"
+          - generic [ref=e8]: One-Variable Linear Equations
+    - main [ref=e9]:
+      - generic [ref=e10]:
+        - heading "Chapter 1. One-Variable Linear Equations" [level=1] [ref=e11]
+        - generic [ref=e12]: 0:00 / 8:59
+      - article [ref=e13]:
+        - paragraph [ref=e14] [cursor=pointer]: CHAPTER 3
+        - paragraph [ref=e15] [cursor=pointer]: One-Variable Linear Equations
+        - paragraph [ref=e16] [cursor=pointer]: In Section 1.5 we described equations as mathematical “scales” that tell us that two expressions have the same value.
+        - paragraph [ref=e17] [cursor=pointer]: We also saw various ways we can manipulate equations to give other valid equations.
+        - paragraph [ref=e18] [cursor=pointer]: In this chapter, we explore using these manipulations to solve one-variable linear equations.
+        - paragraph [ref=e19] [cursor=pointer]: By “solving” an equation, we mean finding all values of the variable for which the equation is true.
+        - paragraph [ref=e20] [cursor=pointer]: The “one-variable” in “one-variable linear equation” means that only one variable appears in the equation, though it may appear multiple times.
+        - paragraph [ref=e21] [cursor=pointer]: The “linear” means that the variable only appears as a constant times the first power of the variable.
+        - paragraph [ref=e22] [cursor=pointer]: "For example, the following are one-variable linear equations:"
+        - paragraph [ref=e23] [cursor=pointer]: 3x + 5 = 6
+        - paragraph [ref=e24] [cursor=pointer]: 2 - 7y = 5 + 3y
+        - paragraph [ref=e25] [cursor=pointer]: 32.1a - 14a = 7a - 7
+        - paragraph [ref=e26] [cursor=pointer]: "\\frac{b}{3} - \\frac{2}{7} = b"
+        - paragraph [ref=e27] [cursor=pointer]: "The following are not linear equations:"
+        - paragraph [ref=e28] [cursor=pointer]: x^2 - 3x = 4
+        - paragraph [ref=e29] [cursor=pointer]: "\\frac{1}{z - 8} + z = 2 + z"
+        - paragraph [ref=e30] [cursor=pointer]: "\\sqrt{r} + \\sqrt{r + 5} = 5"
+        - paragraph [ref=e31] [cursor=pointer]: 3.1 Solving Linear Equations I
+        - paragraph [ref=e32] [cursor=pointer]: In this section we learn how to solve linear equations by isolating the variable in the equation.
+        - paragraph [ref=e33] [cursor=pointer]: We do so by using many of the equation manipulations we learned in Section 1.5.
+        - paragraph [ref=e34] [cursor=pointer]: Problem 3.1
+        - paragraph [ref=e35] [cursor=pointer]: My sister has 3 fewer books than I do.
+        - paragraph [ref=e36] [cursor=pointer]: If she has 6 books, then how many books do I have?
+        - paragraph [ref=e37] [cursor=pointer]: "Solution for Problem 3.1:"
+        - paragraph [ref=e38] [cursor=pointer]: Since my sister has 3 fewer books than I have, I must have 3 more books than she does.
+        - paragraph [ref=e39] [cursor=pointer]: She has 6 books, so I have (6 + 3 = 9) books.
+        - paragraph [ref=e40] [cursor=pointer]: You might be wondering what this problem has to do with linear equations.
+        - paragraph [ref=e41] [cursor=pointer]: The problem describes a simple linear equation.
+        - paragraph [ref=e42] [cursor=pointer]: If we let the number of books I have be (x), then my sister has (x - 3) books because she has 3 fewer books than I do.
+        - paragraph [ref=e43] [cursor=pointer]: But we also know that she has 6 books.
+        - paragraph [ref=e44] [cursor=pointer]: "Since (x - 3) and 6 both describe the number of books my sister has, they must be equal:"
+        - paragraph [ref=e45] [cursor=pointer]: x - 3 = 6
+        - paragraph [ref=e46] [cursor=pointer]: There are a number of ways to solve this simple linear equation.
+        - paragraph [ref=e47] [cursor=pointer]: Problem 3.2
+        - paragraph [ref=e48] [cursor=pointer]: "Solve the equation:"
+        - paragraph [ref=e49] [cursor=pointer]: x - 3 = 6
+        - paragraph [ref=e50] [cursor=pointer]: "Solution for Problem 3.2:"
+        - paragraph [ref=e51] [cursor=pointer]: We present three different solutions.
+        - paragraph [ref=e52] [cursor=pointer]: Inspection.
+        - paragraph [ref=e53] [cursor=pointer]: The equation means that 3 less than (x) equals 6.
+        - paragraph [ref=e54] [cursor=pointer]: Since 6 is 3 less than (x), (x) must be 3 more than 6.
+        - paragraph [ref=e55] [cursor=pointer]: Therefore, (x) equals 9.
+        - paragraph [ref=e56] [cursor=pointer]: Number Line.
+        - paragraph [ref=e57] [cursor=pointer]: If we consider the number line, the equation (x - 3 = 6) tells us that 6 is 3 steps to the left of (x).
+        - paragraph [ref=e58] [cursor=pointer]: This means that (x) is 3 steps to the right of 6, so (x) is 9.
+        - paragraph [ref=e59] [cursor=pointer]: Algebra.
+        - paragraph [ref=e60] [cursor=pointer]: To solve the equation, we manipulate it until it reads (x =) some number.
+        - paragraph [ref=e61] [cursor=pointer]: Therefore, we must get (x) alone on one side of the equation.
+        - paragraph [ref=e62] [cursor=pointer]: "To do so, we eliminate the (-3) on the left side by adding 3 to both sides of the equation:"
+        - paragraph [ref=e63] [cursor=pointer]: x - 3 = 6
+        - paragraph [ref=e64] [cursor=pointer]: +3 = +3
+        - paragraph [ref=e65] [cursor=pointer]: x = 9
+        - paragraph [ref=e66] [cursor=pointer]: The solution to the equation (x - 3 = 6) is therefore (x = 9).
+        - paragraph [ref=e67] [cursor=pointer]: "We can check our answer by plugging our solution back in to the original equation:"
+        - paragraph [ref=e68] [cursor=pointer]: 9 - 3 = 6
+        - paragraph [ref=e69] [cursor=pointer]: This equation is true, so our solution works.
+        - paragraph [ref=e70] [cursor=pointer]: Perhaps you noticed that each of our three solution approaches comes down to the same key step, adding 3 to 6 to get our answer.
+        - paragraph [ref=e71] [cursor=pointer]: The first uses words, the second uses pictures, the third uses algebra.
+        - paragraph [ref=e72] [cursor=pointer]: "Concept:"
+        - paragraph [ref=e73] [cursor=pointer]: Much of this book is about using algebraic methods to solve equations, as we did in our third solution above.
+        - paragraph [ref=e74] [cursor=pointer]: However, do not lose track of what equations mean!
+        - paragraph [ref=e75] [cursor=pointer]: Basic logic and pictures are very important tools that can help us understand and solve equations.
+        - paragraph [ref=e76] [cursor=pointer]: While logic and pictures are sometimes helpful in solving equations, algebraic manipulations are by far the most generally useful tools to solve equations.
+        - paragraph [ref=e77] [cursor=pointer]: Try using algebra to solve the following equations.
+        - paragraph [ref=e78] [cursor=pointer]: Problem 3.3
+        - paragraph [ref=e79] [cursor=pointer]: "Solve the following equations:"
+        - paragraph [ref=e80] [cursor=pointer]: (a)
+        - paragraph [ref=e81] [cursor=pointer]: x + 7 = -19
+        - paragraph [ref=e82] [cursor=pointer]: (b)
+        - paragraph [ref=e83] [cursor=pointer]: "x - 2\\frac{3}{5} = 6\\frac{4}{5}"
+        - paragraph [ref=e84] [cursor=pointer]: (c)
+        - paragraph [ref=e85] [cursor=pointer]: "-5.1 + 2 = 17 - 3.2 + x + 6.3"
+        - paragraph [ref=e86] [cursor=pointer]: "Solution for Problem 3.3:"
+        - paragraph [ref=e87] [cursor=pointer]: (a)
+        - paragraph [ref=e88] [cursor=pointer]: "We can isolate the (x) by subtracting 7 from both sides of the equation:"
+        - paragraph [ref=e89] [cursor=pointer]: x + 7 = -19
+        - paragraph [ref=e90] [cursor=pointer]: "-7 = -7"
+        - paragraph [ref=e91] [cursor=pointer]: x = -26
+        - paragraph [ref=e92] [cursor=pointer]: "The solution to (x + 7 = -19) is:"
+        - paragraph [ref=e93] [cursor=pointer]: x = -26
+        - paragraph [ref=e94] [cursor=pointer]: (b)
+        - paragraph [ref=e95] [cursor=pointer]: "We isolate (x) by adding (2\\frac{3}{5}) to both sides:"
+        - paragraph [ref=e96] [cursor=pointer]: "x - 2\\frac{3}{5} = 6\\frac{4}{5}"
+        - paragraph [ref=e97] [cursor=pointer]: "+2\\frac{3}{5} = +2\\frac{3}{5}"
+        - paragraph [ref=e98] [cursor=pointer]: "x = 9\\frac{2}{5}"
+        - paragraph [ref=e99] [cursor=pointer]: This example shows how algebra can help keep our work organized and simple.
+        - paragraph [ref=e100] [cursor=pointer]: If we take a logic or picture approach, the fractions might lead to confusion if we’re not careful.
+        - paragraph [ref=e101] [cursor=pointer]: The algebraic approach makes it very clear how to find the answer.
+        - paragraph [ref=e102] [cursor=pointer]: (c)
+        - paragraph [ref=e103] [cursor=pointer]: "We start by simplifying both sides of the equation. The left side is simply:"
+        - paragraph [ref=e104] [cursor=pointer]: "-5.1 + 2 = -3.1"
+        - paragraph [ref=e105] [cursor=pointer]: "On the right side, we combine all the constants:"
+        - paragraph [ref=e106] [cursor=pointer]: 17 - 3.2 + x + 6.3 = x + (17 - 3.2 + 6.3) = x + 20.1
+        - paragraph [ref=e107] [cursor=pointer]: "Now our equation is:"
+        - paragraph [ref=e108] [cursor=pointer]: "-3.1 = x + 20.1"
+        - paragraph [ref=e109] [cursor=pointer]: "To solve, we isolate (x) by subtracting 20.1 from both sides:"
+        - paragraph [ref=e110] [cursor=pointer]: "-3.1 = x + 20.1"
+        - paragraph [ref=e111] [cursor=pointer]: "-20.1 = -20.1"
+        - paragraph [ref=e112] [cursor=pointer]: "-23.2 = x"
+        - paragraph [ref=e113] [cursor=pointer]: "So:"
+        - paragraph [ref=e114] [cursor=pointer]: x = -23.2
+        - paragraph [ref=e115] [cursor=pointer]: "Concept:"
+        - paragraph [ref=e116] [cursor=pointer]: Isolate, isolate, isolate.
+        - paragraph [ref=e117] [cursor=pointer]: The key to solving many equations is to get the variable alone on one side of the equation.
+        - paragraph [ref=e118] [cursor=pointer]: Problem 3.4
+        - paragraph [ref=e119] [cursor=pointer]: My sister has three times as many friends as I do.
+        - paragraph [ref=e120] [cursor=pointer]: She has 15 friends, so how many friends do I have?
+        - paragraph [ref=e121] [cursor=pointer]: "Solution for Problem 3.4:"
+        - paragraph [ref=e122] [cursor=pointer]: Since she has 3 times as many friends as I have, we can find how many friends I have by dividing her 15 friends into 3 equal groups.
+        - paragraph [ref=e123] [cursor=pointer]: "Since:"
+        - paragraph [ref=e124] [cursor=pointer]: 15 / 3 = 5
+        - paragraph [ref=e125] [cursor=pointer]: we see that I have just 5 friends.
+        - paragraph [ref=e126] [cursor=pointer]: Just as with Problem 3.1, this example describes a simple linear equation.
+        - paragraph [ref=e127] [cursor=pointer]: If we let the number of friends I have be (x), then my sister has (3x) friends because she has 3 times as many as I do.
+        - paragraph [ref=e128] [cursor=pointer]: "We also know she has 15 friends, so (3x) and 15 must be equal:"
+        - paragraph [ref=e129] [cursor=pointer]: 3x = 15
+        - paragraph [ref=e130] [cursor=pointer]: Problem 3.5
+        - paragraph [ref=e131] [cursor=pointer]: "Solve the equation:"
+        - paragraph [ref=e132] [cursor=pointer]: 3x = 15
+        - paragraph [ref=e133] [cursor=pointer]: "Solution for Problem 3.5:"
+        - paragraph [ref=e134] [cursor=pointer]: We can again simply reason our way to the solution.
+        - paragraph [ref=e135] [cursor=pointer]: We seek the number that, when multiplied by 3, gives us 15.
+        - paragraph [ref=e136] [cursor=pointer]: "Since:"
+        - paragraph [ref=e137] [cursor=pointer]: 15 = 3 \times 5
+        - paragraph [ref=e138] [cursor=pointer]: the number we are looking for is 5.
+        - paragraph [ref=e139] [cursor=pointer]: To use algebra to find (x), we divide both sides of the equation by 3.
+        - paragraph [ref=e140] [cursor=pointer]: "This leaves (x) alone on the left:"
+        - paragraph [ref=e141] [cursor=pointer]: "\\frac{3x}{3} = \\frac{15}{3}"
+        - paragraph [ref=e142] [cursor=pointer]: "Since:"
+        - paragraph [ref=e143] [cursor=pointer]: "\\frac{3x}{3} = x"
+        - paragraph [ref=e144] [cursor=pointer]: "and:"
+        - paragraph [ref=e145] [cursor=pointer]: "\\frac{15}{3} = 5"
+        - paragraph [ref=e146] [cursor=pointer]: "we have:"
+        - paragraph [ref=e147] [cursor=pointer]: x = 5
+        - paragraph [ref=e148] [cursor=pointer]: In this solution we used division to change the coefficient of (x) from 3 to 1.
+        - paragraph [ref=e149] [cursor=pointer]: We could also have viewed this as multiplying both sides of the equation by the reciprocal of the coefficient of (x), or (1/3).
+        - paragraph [ref=e150] [cursor=pointer]: "Important:"
+        - paragraph [ref=e151] [cursor=pointer]: When the variable in a linear equation has a coefficient besides 1, we can multiply both sides of the equation by the reciprocal of the variable’s coefficient to help isolate the variable.
+        - paragraph [ref=e152] [cursor=pointer]: Problem 3.6
+        - paragraph [ref=e153] [cursor=pointer]: "Solve the following equations:"
+        - paragraph [ref=e154] [cursor=pointer]: (a)
+        - paragraph [ref=e155] [cursor=pointer]: 4x = 20
+        - paragraph [ref=e156] [cursor=pointer]: (b)
+        - paragraph [ref=e157] [cursor=pointer]: 3z = -8
+        - paragraph [ref=e158] [cursor=pointer]: (c)
+        - paragraph [ref=e159] [cursor=pointer]: 15 = -2y
+        - paragraph [ref=e160] [cursor=pointer]: (d)
+        - paragraph [ref=e161] [cursor=pointer]: "\\frac{a}{9} = \\frac{2}{3}"
+        - paragraph [ref=e162] [cursor=pointer]: (e)
+        - paragraph [ref=e163] [cursor=pointer]: "-\\frac{2r}{5} = 12"
+        - paragraph [ref=e164] [cursor=pointer]: "Solution for Problem 3.6:"
+        - paragraph [ref=e165] [cursor=pointer]: (a)
+        - paragraph [ref=e166] [cursor=pointer]: "We isolate (x) by dividing both sides of the equation by 4:"
+        - paragraph [ref=e167] [cursor=pointer]: "\\frac{4x}{4} = \\frac{20}{4}"
+        - paragraph [ref=e168] [cursor=pointer]: "Since:"
+        - paragraph [ref=e169] [cursor=pointer]: "\\frac{4x}{4} = x"
+        - paragraph [ref=e170] [cursor=pointer]: "and:"
+        - paragraph [ref=e171] [cursor=pointer]: "\\frac{20}{4} = 5"
+        - paragraph [ref=e172] [cursor=pointer]: "we have:"
+        - paragraph [ref=e173] [cursor=pointer]: x = 5
+        - paragraph [ref=e174] [cursor=pointer]: as our solution.
+        - paragraph [ref=e175] [cursor=pointer]: (b)
+        - paragraph [ref=e176] [cursor=pointer]: "We divide both sides by 3 to find:"
+        - paragraph [ref=e177] [cursor=pointer]: "z = -\\frac{8}{3}"
+        - paragraph [ref=e178] [cursor=pointer]: (c)
+        - paragraph [ref=e179] [cursor=pointer]: "We divide both sides by (-2) to get:"
+        - paragraph [ref=e180] [cursor=pointer]: "-\\frac{15}{2} = y"
+        - paragraph [ref=e181] [cursor=pointer]: "So our solution is:"
+        - paragraph [ref=e182] [cursor=pointer]: "y = -\\frac{15}{2}"
+        - paragraph [ref=e183] [cursor=pointer]: (d)
+        - paragraph [ref=e184] [cursor=pointer]: "We multiply both sides by 9 to find that:"
+        - paragraph [ref=e185] [cursor=pointer]: "a = \\left(\\frac{2}{3}\\right)(9) = 6"
+        - paragraph [ref=e186] [cursor=pointer]: (e)
+        - paragraph [ref=e187] [cursor=pointer]: "We wish to get rid of the coefficient of (r), so we multiply by the reciprocal of the coefficient:"
+        - paragraph [ref=e188] [cursor=pointer]: "\\left(-\\frac{5}{2}\\right)\\left(-\\frac{2r}{5}\\right)"
+        - paragraph [ref=e189] [cursor=pointer]: "\\left(-\\frac{5}{2}\\right)12"
+        - paragraph [ref=e190] [cursor=pointer]: "Make sure you see why we must multiply by (-\\frac{5}{2}), not just (\\frac{5}{2})."
+        - paragraph [ref=e191] [cursor=pointer]: "On the left we have only (r) remaining, since:"
+        - paragraph [ref=e192] [cursor=pointer]: "\\left(-\\frac{5}{2}\\right)\\left(-\\frac{2}{5}\\right) = 1"
+        - paragraph [ref=e193] [cursor=pointer]: "Therefore, we find:"
+        - paragraph [ref=e194] [cursor=pointer]: "r = \\left(-\\frac{5}{2}\\right)12 = -30"
+        - paragraph [ref=e195] [cursor=pointer]: Exercises
+        - paragraph [ref=e196] [cursor=pointer]: "3.1.1 Solve each of the following equations:"
+        - paragraph [ref=e197] [cursor=pointer]: (a)
+        - paragraph [ref=e198] [cursor=pointer]: x - 7 = 14
+        - paragraph [ref=e199] [cursor=pointer]: (b)
+        - paragraph [ref=e200] [cursor=pointer]: 19 - 3 = 2 + r
+        - paragraph [ref=e201] [cursor=pointer]: (c)
+        - paragraph [ref=e202] [cursor=pointer]: "-3 + y = 7 - 4.5"
+        - paragraph [ref=e203] [cursor=pointer]: (d)
+        - paragraph [ref=e204] [cursor=pointer]: "\\frac{1}{3} - 3 = \\frac{2}{3} + x"
+        - paragraph [ref=e205] [cursor=pointer]: "3.1.2 Solve each of the following equations:"
+        - paragraph [ref=e206] [cursor=pointer]: (a)
+        - paragraph [ref=e207] [cursor=pointer]: 3x = 24
+        - paragraph [ref=e208] [cursor=pointer]: (b)
+        - paragraph [ref=e209] [cursor=pointer]: "-1.2 = 2r"
+        - paragraph [ref=e210] [cursor=pointer]: (c)
+        - paragraph [ref=e211] [cursor=pointer]: "\\frac{y}{3} = \\frac{2}{9}"
+        - paragraph [ref=e212] [cursor=pointer]: (d)
+        - paragraph [ref=e213] [cursor=pointer]: "-\\frac{3s}{8} = -6"
+        - paragraph [ref=e214] [cursor=pointer]: 3.1.3
+        - paragraph [ref=e215] [cursor=pointer]: "Find (x) if:"
+        - paragraph [ref=e216] [cursor=pointer]: "\\frac{x - 1}{3} = 5"
+        - paragraph [ref=e217] [cursor=pointer]: "Hints: 54"
+        - paragraph [ref=e218] [cursor=pointer]: 3.1.4
+        - paragraph [ref=e219] [cursor=pointer]: "Find (r) if:"
+        - paragraph [ref=e220] [cursor=pointer]: 3(r - 5) = 24
+        - paragraph [ref=e221] [cursor=pointer]: 3.1.5★
+        - paragraph [ref=e222] [cursor=pointer]: "Find (a) if (x = 3) is a solution to the equation:"
+        - paragraph [ref=e223] [cursor=pointer]: x/a = 7
+        - paragraph [ref=e224] [cursor=pointer]: "Hints: 48"
+  - generic [ref=e225]:
+    - button "Prev" [ref=e226] [cursor=pointer]
+    - button "Pause" [ref=e231] [cursor=pointer]
+    - button "Next" [ref=e228] [cursor=pointer]
+    - slider "Seek" [ref=e229]: "1"
+    - generic [ref=e230]: 0:00 / 8:59

@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>One-Variable Linear Equations</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f5f4;
+      --surface: #ffffff;
+      --line: #d7d3cc;
+      --text: #1c1917;
+      --muted: #6b6258;
+      --active: #fff3c4;
+      --active-line: #b45309;
+      --button: #1c1917;
+      --button-text: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+    }
+    aside {
+      border-right: 1px solid var(--line);
+      background: var(--surface);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow: auto;
+      padding: 20px 16px;
+    }
+    .book-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 16px;
+      line-height: 1.3;
+    }
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .chapter-link {
+      width: 100%;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 8px;
+      padding: 8px;
+      text-align: left;
+      font: inherit;
+      line-height: 1.3;
+    }
+    .chapter-link:hover { background: #f0eee9; }
+    .chapter-link.active {
+      background: #e7e1d8;
+      font-weight: 650;
+    }
+    .chapter-number { color: var(--muted); font-variant-numeric: tabular-nums; }
+    main {
+      min-width: 0;
+      padding: 28px 32px 112px;
+    }
+    .topbar {
+      max-width: 840px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    h1 {
+      font-size: 22px;
+      line-height: 1.25;
+      margin: 0;
+      font-weight: 750;
+    }
+    .time {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .reader {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px 34px;
+    }
+    .reader.with-screenshots {
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+    .page-layer {
+      position: relative;
+      min-height: 1088px;
+      margin: 0 0 24px;
+      padding: 54px 58px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background-color: var(--surface);
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-size: contain;
+      overflow: hidden;
+    }
+    .page-layer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.54);
+      pointer-events: none;
+    }
+    .page-layer > .paragraph {
+      position: relative;
+      background: rgba(255, 255, 255, 0.76);
+    }
+    .chapter-heading {
+      font-size: 20px;
+      margin: 0 0 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .paragraph {
+      margin: 0 0 14px;
+      padding: 3px 6px;
+      border-left: 3px solid transparent;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .paragraph:hover { background: #f8f6f1; }
+    .paragraph.active {
+      background: var(--active);
+      border-left-color: var(--active-line);
+    }
+    .math {
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      font-size: 1.03em;
+    }
+    .math-frac {
+      display: inline-grid;
+      grid-template-rows: auto auto;
+      justify-items: center;
+      align-items: center;
+      margin: 0 2px;
+      line-height: 1.05;
+      vertical-align: middle;
+    }
+    .math-num {
+      border-bottom: 1px solid currentColor;
+      padding: 0 3px 1px;
+    }
+    .math-den {
+      padding: 1px 3px 0;
+    }
+    .math-sqrt::before {
+      content: "√";
+      font-size: 1.1em;
+      margin-right: 1px;
+    }
+    .math-radicand {
+      border-top: 1px solid currentColor;
+      padding: 1px 2px 0;
+    }
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+    .outro {
+      color: var(--muted);
+      margin: 0;
+    }
+    .player {
+      position: fixed;
+      left: 280px;
+      right: 0;
+      bottom: 0;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      display: grid;
+      grid-template-columns: auto auto auto minmax(120px, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 20px;
+    }
+    button.control {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      min-height: 36px;
+      padding: 0 12px;
+      font: inherit;
+      font-weight: 650;
+    }
+    button.primary {
+      background: var(--button);
+      color: var(--button-text);
+      border-color: var(--button);
+      min-width: 68px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #b45309;
+    }
+    @media (max-width: 760px) {
+      .app { display: block; }
+      aside {
+        position: static;
+        height: auto;
+        max-height: 240px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      main { padding: 20px 16px 120px; }
+      .reader { padding: 22px 18px; }
+      .reader.with-screenshots { padding: 0; }
+      .page-layer {
+        min-height: 720px;
+        padding: 32px 22px;
+      }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .player {
+        left: 0;
+        grid-template-columns: auto auto auto;
+      }
+      .player input[type="range"] {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <p class="book-title">One-Variable Linear Equations</p>
+      <nav class="chapter-list" id="chapterList"></nav>
+    </aside>
+    <main>
+      <div class="topbar">
+        <h1 id="chapterTitle"></h1>
+        <div class="time" id="timeLabel">0:00 / 0:00</div>
+      </div>
+      <article class="reader" id="reader"></article>
+    </main>
+  </div>
+  <div class="player">
+    <button class="control" id="prevButton" type="button">Prev</button>
+    <button class="control primary" id="playButton" type="button">Play</button>
+    <button class="control" id="nextButton" type="button">Next</button>
+    <input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Seek">
+    <span class="time" id="chapterTime">0:00</span>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+  <script>
+    const manifest = {"title": "One-Variable Linear Equations", "duration": 539.648, "chapters": [{"kind": "chapter", "number": 1, "title": "One-Variable Linear Equations", "audio": "audio/chapter_001.mp3", "start": 0.0, "end": 539.648, "duration": 539.648, "paragraphs": [{"id": "c001_f000001", "text": "CHAPTER 3", "begin": 0.0, "end": 3.08, "localBegin": 0.0, "localEnd": 3.08}, {"id": "c001_f000002", "text": "One-Variable Linear Equations", "begin": 3.08, "end": 5.52, "localBegin": 3.08, "localEnd": 5.52}, {"id": "c001_f000003", "text": "In Section 1.5 we described equations as mathematical “scales” that tell us that two expressions have the same value.", "begin": 5.52, "end": 12.68, "localBegin": 5.52, "localEnd": 12.68}, {"id": "c001_f000004", "text": "We also saw various ways we can manipulate equations to give other valid equations.", "begin": 12.68, "end": 17.64, "localBegin": 12.68, "localEnd": 17.64}, {"id": "c001_f000005", "text": "In this chapter, we explore using these manipulations to solve one-variable linear equations.", "begin": 17.64, "end": 23.2, "localBegin": 17.64, "localEnd": 23.2}, {"id": "c001_f000006", "text": "By “solving” an equation, we mean finding all values of the variable for which the equation is true.", "begin": 23.2, "end": 28.72, "localBegin": 23.2, "localEnd": 28.72}, {"id": "c001_f000007", "text": "The “one-variable” in “one-variable linear equation” means that only one variable appears in the equation, though it may appear multiple times.", "begin": 28.72, "end": 36.44, "localBegin": 28.72, "localEnd": 36.44}, {"id": "c001_f000008", "text": "The “linear” means that the variable only appears as a constant times the first power of the variable.", "begin": 36.44, "end": 41.36, "localBegin": 36.44, "localEnd": 41.36}, {"id": "c001_f000009", "text": "For example, the following are one-variable linear equations:", "begin": 41.36, "end": 45.2, "localBegin": 41.36, "localEnd": 45.2}, {"id": "c001_f000010", "text": "3x + 5 = 6", "begin": 45.2, "end": 47.56, "localBegin": 45.2, "localEnd": 47.56}, {"id": "c001_f000011", "text": "2 - 7y = 5 + 3y", "begin": 47.56, "end": 51.96, "localBegin": 47.56, "localEnd": 51.96}, {"id": "c001_f000012", "text": "32.1a - 14a = 7a - 7", "begin": 51.96, "end": 55.32, "localBegin": 51.96, "localEnd": 55.32}, {"id": "c001_f000013", "text": "\\frac{b}{3} - \\frac{2}{7} = b", "begin": 55.32, "end": 58.08, "localBegin": 55.32, "localEnd": 58.08}, {"id": "c001_f000014", "text": "The following are not linear equations:", "begin": 58.08, "end": 60.24, "localBegin": 58.08, "localEnd": 60.24}, {"id": "c001_f000015", "text": "x^2 - 3x = 4", "begin": 60.24, "end": 62.32, "localBegin": 60.24, "localEnd": 62.32}, {"id": "c001_f000016", "text": "\\frac{1}{z - 8} + z = 2 + z", "begin": 62.32, "end": 64.28, "localBegin": 62.32, "localEnd": 64.28}, {"id": "c001_f000017", "text": "\\sqrt{r} + \\sqrt{r + 5} = 5", "begin": 64.28, "end": 67.8, "localBegin": 64.28, "localEnd": 67.8}, {"id": "c001_f000018", "text": "3.1 Solving Linear Equations I", "begin": 67.8, "end": 70.36, "localBegin": 67.8, "localEnd": 70.36}, {"id": "c001_f000019", "text": "In this section we learn how to solve linear equations by isolating the variable in the equation.", "begin": 70.36, "end": 75.68, "localBegin": 70.36, "localEnd": 75.68}, {"id": "c001_f000020", "text": "We do so by using many of the equation manipulations we learned in Section 1.5.", "begin": 75.68, "end": 79.96, "localBegin": 75.68, "localEnd": 79.96}, {"id": "c001_f000021", "text": "Problem 3.1", "begin": 79.96, "end": 82.56, "localBegin": 79.96, "localEnd": 82.56}, {"id": "c001_f000022", "text": "My sister has 3 fewer books than I do.", "begin": 82.56, "end": 85.0, "localBegin": 82.56, "localEnd": 85.0}, {"id": "c001_f000023", "text": "If she has 6 books, then how many books do I have?", "begin": 85.0, "end": 87.96, "localBegin": 85.0, "localEnd": 87.96}, {"id": "c001_f000024", "text": "Solution for Problem 3.1:", "begin": 87.96, "end": 90.32, "localBegin": 87.96, "localEnd": 90.32}, {"id": "c001_f000025", "text": "Since my sister has 3 fewer books than I have, I must have 3 more books than she does.", "begin": 90.32, "end": 95.32, "localBegin": 90.32, "localEnd": 95.32}, {"id": "c001_f000026", "text": "She has 6 books, so I have (6 + 3 = 9) books.", "begin": 95.32, "end": 99.88, "localBegin": 95.32, "localEnd": 99.88}, {"id": "c001_f000027", "text": "You might be wondering what this problem has to do with linear equations.", "begin": 99.88, "end": 103.56, "localBegin": 99.88, "localEnd": 103.56}, {"id": "c001_f000028", "text": "The problem describes a simple linear equation.", "begin": 103.56, "end": 106.68, "localBegin": 103.56, "localEnd": 106.68}, {"id": "c001_f000029", "text": "If we let the number of books I have be (x), then my sister has (x - 3) books because she has 3 fewer books than I do.", "begin": 106.68, "end": 113.84, "localBegin": 106.68, "localEnd": 113.84}, {"id": "c001_f000030", "text": "But we also know that she has 6 books.", "begin": 113.84, "end": 116.0, "localBegin": 113.84, "localEnd": 116.0}, {"id": "c001_f000031", "text": "Since (x - 3) and 6 both describe the number of books my sister has, they must be equal:", "begin": 116.0, "end": 120.92, "localBegin": 116.0, "localEnd": 120.92}, {"id": "c001_f000032", "text": "x - 3 = 6", "begin": 120.92, "end": 123.6, "localBegin": 120.92, "localEnd": 123.6}, {"id": "c001_f000033", "text": "There are a number of ways to solve this simple linear equation.", "begin": 123.6, "end": 126.12, "localBegin": 123.6, "localEnd": 126.12}, {"id": "c001_f000034", "text": "Problem 3.2", "begin": 126.12, "end": 127.96, "localBegin": 126.12, "localEnd": 127.96}, {"id": "c001_f000035", "text": "Solve the equation:", "begin": 127.96, "end": 129.04, "localBegin": 127.96, "localEnd": 129.04}, {"id": "c001_f000036", "text": "x - 3 = 6", "begin": 129.04, "end": 132.16, "localBegin": 129.04, "localEnd": 132.16}, {"id": "c001_f000037", "text": "Solution for Problem 3.2:", "begin": 132.16, "end": 134.2, "localBegin": 132.16, "localEnd": 134.2}, {"id": "c001_f000038", "text": "We present three different solutions.", "begin": 134.2, "end": 135.96, "localBegin": 134.2, "localEnd": 135.96}, {"id": "c001_f000039", "text": "Inspection.", "begin": 135.96, "end": 136.68, "localBegin": 135.96, "localEnd": 136.68}, {"id": "c001_f000040", "text": "The equation means that 3 less than (x) equals 6.", "begin": 136.68, "end": 140.16, "localBegin": 136.68, "localEnd": 140.16}, {"id": "c001_f000041", "text": "Since 6 is 3 less than (x), (x) must be 3 more than 6.", "begin": 140.16, "end": 144.56, "localBegin": 140.16, "localEnd": 144.56}, {"id": "c001_f000042", "text": "Therefore, (x) equals 9.", "begin": 144.56, "end": 146.96, "localBegin": 144.56, "localEnd": 146.96}, {"id": "c001_f000043", "text": "Number Line.", "begin": 146.96, "end": 148.28, "localBegin": 146.96, "localEnd": 148.28}, {"id": "c001_f000044", "text": "If we consider the number line, the equation (x - 3 = 6) tells us that 6 is 3 steps to the left of (x).", "begin": 148.28, "end": 154.72, "localBegin": 148.28, "localEnd": 154.72}, {"id": "c001_f000045", "text": "This means that (x) is 3 steps to the right of 6, so (x) is 9.", "begin": 154.72, "end": 159.16, "localBegin": 154.72, "localEnd": 159.16}, {"id": "c001_f000046", "text": "Algebra.", "begin": 159.16, "end": 159.6, "localBegin": 159.16, "localEnd": 159.6}, {"id": "c001_f000047", "text": "To solve the equation, we manipulate it until it reads (x =) some number.", "begin": 159.6, "end": 163.76, "localBegin": 159.6, "localEnd": 163.76}, {"id": "c001_f000048", "text": "Therefore, we must get (x) alone on one side of the equation.", "begin": 163.76, "end": 166.52, "localBegin": 163.76, "localEnd": 166.52}, {"id": "c001_f000049", "text": "To do so, we eliminate the (-3) on the left side by adding 3 to both sides of the equation:", "begin": 166.52, "end": 171.72, "localBegin": 166.52, "localEnd": 171.72}, {"id": "c001_f000050", "text": "x - 3 = 6", "begin": 171.72, "end": 173.0, "localBegin": 171.72, "localEnd": 173.0}, {"id": "c001_f000051", "text": "+3 = +3", "begin": 173.0, "end": 175.12, "localBegin": 173.0, "localEnd": 175.12}, {"id": "c001_f000052", "text": "x = 9", "begin": 175.12, "end": 176.84, "localBegin": 175.12, "localEnd": 176.84}, {"id": "c001_f000053", "text": "The solution to the equation (x - 3 = 6) is therefore (x = 9).", "begin": 176.84, "end": 182.48, "localBegin": 176.84, "localEnd": 182.48}, {"id": "c001_f000054", "text": "We can check our answer by plugging our solution back in to the original equation:", "begin": 182.48, "end": 186.28, "localBegin": 182.48, "localEnd": 186.28}, {"id": "c001_f000055", "text": "9 - 3 = 6", "begin": 186.28, "end": 188.56, "localBegin": 186.28, "localEnd": 188.56}, {"id": "c001_f000056", "text": "This equation is true, so our solution works.", "begin": 188.56, "end": 190.8, "localBegin": 188.56, "localEnd": 190.8}, {"id": "c001_f000057", "text": "Perhaps you noticed that each of our three solution approaches comes down to the same key step, adding 3 to 6 to get our answer.", "begin": 190.8, "end": 197.2, "localBegin": 190.8, "localEnd": 197.2}, {"id": "c001_f000058", "text": "The first uses words, the second uses pictures, the third uses algebra.", "begin": 197.2, "end": 202.6, "localBegin": 197.2, "localEnd": 202.6}, {"id": "c001_f000059", "text": "Concept:", "begin": 202.6, "end": 205.28, "localBegin": 202.6, "localEnd": 205.28}, {"id": "c001_f000060", "text": "Much of this book is about using algebraic methods to solve equations, as we did in our third solution above.", "begin": 205.28, "end": 211.48, "localBegin": 205.28, "localEnd": 211.48}, {"id": "c001_f000061", "text": "However, do not lose track of what equations mean!", "begin": 211.48, "end": 214.72, "localBegin": 211.48, "localEnd": 214.72}, {"id": "c001_f000062", "text": "Basic logic and pictures are very important tools that can help us understand and solve equations.", "begin": 214.72, "end": 219.4, "localBegin": 214.72, "localEnd": 219.4}, {"id": "c001_f000063", "text": "While logic and pictures are sometimes helpful in solving equations, algebraic manipulations are by far the most generally useful tools to solve equations.", "begin": 219.4, "end": 227.16, "localBegin": 219.4, "localEnd": 227.16}, {"id": "c001_f000064", "text": "Try using algebra to solve the following equations.", "begin": 227.16, "end": 229.92, "localBegin": 227.16, "localEnd": 229.92}, {"id": "c001_f000065", "text": "Problem 3.3", "begin": 229.92, "end": 232.92, "localBegin": 229.92, "localEnd": 232.92}, {"id": "c001_f000066", "text": "Solve the following equations:", "begin": 232.92, "end": 234.28, "localBegin": 232.92, "localEnd": 234.28}, {"id": "c001_f000067", "text": "(a)", "begin": 234.28, "end": 234.92, "localBegin": 234.28, "localEnd": 234.92}, {"id": "c001_f000068", "text": "x + 7 = -19", "begin": 234.92, "end": 236.36, "localBegin": 234.92, "localEnd": 236.36}, {"id": "c001_f000069", "text": "(b)", "begin": 236.36, "end": 237.2, "localBegin": 236.36, "localEnd": 237.2}, {"id": "c001_f000070", "text": "x - 2\\frac{3}{5} = 6\\frac{4}{5}", "begin": 237.2, "end": 239.68, "localBegin": 237.2, "localEnd": 239.68}, {"id": "c001_f000071", "text": "(c)", "begin": 239.68, "end": 240.16, "localBegin": 239.68, "localEnd": 240.16}, {"id": "c001_f000072", "text": "-5.1 + 2 = 17 - 3.2 + x + 6.3", "begin": 240.16, "end": 244.8, "localBegin": 240.16, "localEnd": 244.8}, {"id": "c001_f000073", "text": "Solution for Problem 3.3:", "begin": 244.8, "end": 247.12, "localBegin": 244.8, "localEnd": 247.12}, {"id": "c001_f000074", "text": "(a)", "begin": 247.12, "end": 247.12, "localBegin": 247.12, "localEnd": 247.12}, {"id": "c001_f000075", "text": "We can isolate the (x) by subtracting 7 from both sides of the equation:", "begin": 247.12, "end": 250.68, "localBegin": 247.12, "localEnd": 250.68}, {"id": "c001_f000076", "text": "x + 7 = -19", "begin": 250.68, "end": 252.6, "localBegin": 250.68, "localEnd": 252.6}, {"id": "c001_f000077", "text": "-7 = -7", "begin": 252.6, "end": 253.92, "localBegin": 252.6, "localEnd": 253.92}, {"id": "c001_f000078", "text": "x = -26", "begin": 253.92, "end": 254.88, "localBegin": 253.92, "localEnd": 254.88}, {"id": "c001_f000079", "text": "The solution to (x + 7 = -19) is:", "begin": 254.88, "end": 258.76, "localBegin": 254.88, "localEnd": 258.76}, {"id": "c001_f000080", "text": "x = -26", "begin": 258.76, "end": 259.88, "localBegin": 258.76, "localEnd": 259.88}, {"id": "c001_f000081", "text": "(b)", "begin": 259.88, "end": 261.12, "localBegin": 259.88, "localEnd": 261.12}, {"id": "c001_f000082", "text": "We isolate (x) by adding (2\\frac{3}{5}) to both sides:", "begin": 261.12, "end": 264.44, "localBegin": 261.12, "localEnd": 264.44}, {"id": "c001_f000083", "text": "x - 2\\frac{3}{5} = 6\\frac{4}{5}", "begin": 264.44, "end": 267.4, "localBegin": 264.44, "localEnd": 267.4}, {"id": "c001_f000084", "text": "+2\\frac{3}{5} = +2\\frac{3}{5}", "begin": 267.4, "end": 272.56, "localBegin": 267.4, "localEnd": 272.56}, {"id": "c001_f000085", "text": "x = 9\\frac{2}{5}", "begin": 272.56, "end": 273.92, "localBegin": 272.56, "localEnd": 273.92}, {"id": "c001_f000086", "text": "This example shows how algebra can help keep our work organized and simple.", "begin": 273.92, "end": 276.48, "localBegin": 273.92, "localEnd": 276.48}, {"id": "c001_f000087", "text": "If we take a logic or picture approach, the fractions might lead to confusion if we’re not careful.", "begin": 276.48, "end": 280.84, "localBegin": 276.48, "localEnd": 280.84}, {"id": "c001_f000088", "text": "The algebraic approach makes it very clear how to find the answer.", "begin": 280.84, "end": 283.76, "localBegin": 280.84, "localEnd": 283.76}, {"id": "c001_f000089", "text": "(c)", "begin": 283.76, "end": 284.64, "localBegin": 283.76, "localEnd": 284.64}, {"id": "c001_f000090", "text": "We start by simplifying both sides of the equation. The left side is simply:", "begin": 284.64, "end": 288.84, "localBegin": 284.64, "localEnd": 288.84}, {"id": "c001_f000091", "text": "-5.1 + 2 = -3.1", "begin": 288.84, "end": 292.52, "localBegin": 288.84, "localEnd": 292.52}, {"id": "c001_f000092", "text": "On the right side, we combine all the constants:", "begin": 292.52, "end": 294.72, "localBegin": 292.52, "localEnd": 294.72}, {"id": "c001_f000093", "text": "17 - 3.2 + x + 6.3 = x + (17 - 3.2 + 6.3) = x + 20.1", "begin": 294.72, "end": 302.0, "localBegin": 294.72, "localEnd": 302.0}, {"id": "c001_f000094", "text": "Now our equation is:", "begin": 302.0, "end": 303.4, "localBegin": 302.0, "localEnd": 303.4}, {"id": "c001_f000095", "text": "-3.1 = x + 20.1", "begin": 303.4, "end": 305.6, "localBegin": 303.4, "localEnd": 305.6}, {"id": "c001_f000096", "text": "To solve, we isolate (x) by subtracting 20.1 from both sides:", "begin": 305.6, "end": 309.0, "localBegin": 305.6, "localEnd": 309.0}, {"id": "c001_f000097", "text": "-3.1 = x + 20.1", "begin": 309.0, "end": 310.8, "localBegin": 309.0, "localEnd": 310.8}, {"id": "c001_f000098", "text": "-20.1 = -20.1", "begin": 310.8, "end": 312.64, "localBegin": 310.8, "localEnd": 312.64}, {"id": "c001_f000099", "text": "-23.2 = x", "begin": 312.64, "end": 314.12, "localBegin": 312.64, "localEnd": 314.12}, {"id": "c001_f000100", "text": "So:", "begin": 314.12, "end": 314.36, "localBegin": 314.12, "localEnd": 314.36}, {"id": "c001_f000101", "text": "x = -23.2", "begin": 314.36, "end": 315.52, "localBegin": 314.36, "localEnd": 315.52}, {"id": "c001_f000102", "text": "Concept:", "begin": 315.52, "end": 316.88, "localBegin": 315.52, "localEnd": 316.88}, {"id": "c001_f000103", "text": "Isolate, isolate, isolate.", "begin": 316.88, "end": 319.32, "localBegin": 316.88, "localEnd": 319.32}, {"id": "c001_f000104", "text": "The key to solving many equations is to get the variable alone on one side of the equation.", "begin": 319.32, "end": 323.2, "localBegin": 319.32, "localEnd": 323.2}, {"id": "c001_f000105", "text": "Problem 3.4", "begin": 323.2, "end": 326.16, "localBegin": 323.2, "localEnd": 326.16}, {"id": "c001_f000106", "text": "My sister has three times as many friends as I do.", "begin": 326.16, "end": 328.68, "localBegin": 326.16, "localEnd": 328.68}, {"id": "c001_f000107", "text": "She has 15 friends, so how many friends do I have?", "begin": 328.68, "end": 331.8, "localBegin": 328.68, "localEnd": 331.8}, {"id": "c001_f000108", "text": "Solution for Problem 3.4:", "begin": 331.8, "end": 334.44, "localBegin": 331.8, "localEnd": 334.44}, {"id": "c001_f000109", "text": "Since she has 3 times as many friends as I have, we can find how many friends I have by dividing her 15 friends into 3 equal groups.", "begin": 334.44, "end": 342.48, "localBegin": 334.44, "localEnd": 342.48}, {"id": "c001_f000110", "text": "Since:", "begin": 342.48, "end": 343.0, "localBegin": 342.48, "localEnd": 343.0}, {"id": "c001_f000111", "text": "15 / 3 = 5", "begin": 343.0, "end": 345.24, "localBegin": 343.0, "localEnd": 345.24}, {"id": "c001_f000112", "text": "we see that I have just 5 friends.", "begin": 345.24, "end": 347.68, "localBegin": 345.24, "localEnd": 347.68}, {"id": "c001_f000113", "text": "Just as with Problem 3.1, this example describes a simple linear equation.", "begin": 347.68, "end": 352.4, "localBegin": 347.68, "localEnd": 352.4}, {"id": "c001_f000114", "text": "If we let the number of friends I have be (x), then my sister has (3x) friends because she has 3 times as many as I do.", "begin": 352.4, "end": 358.8, "localBegin": 352.4, "localEnd": 358.8}, {"id": "c001_f000115", "text": "We also know she has 15 friends, so (3x) and 15 must be equal:", "begin": 358.8, "end": 363.92, "localBegin": 358.8, "localEnd": 363.92}, {"id": "c001_f000116", "text": "3x = 15", "begin": 363.92, "end": 365.4, "localBegin": 363.92, "localEnd": 365.4}, {"id": "c001_f000117", "text": "Problem 3.5", "begin": 365.4, "end": 368.48, "localBegin": 365.4, "localEnd": 368.48}, {"id": "c001_f000118", "text": "Solve the equation:", "begin": 368.48, "end": 369.8, "localBegin": 368.48, "localEnd": 369.8}, {"id": "c001_f000119", "text": "3x = 15", "begin": 369.8, "end": 371.08, "localBegin": 369.8, "localEnd": 371.08}, {"id": "c001_f000120", "text": "Solution for Problem 3.5:", "begin": 371.08, "end": 372.72, "localBegin": 371.08, "localEnd": 372.72}, {"id": "c001_f000121", "text": "We can again simply reason our way to the solution.", "begin": 372.72, "end": 375.6, "localBegin": 372.72, "localEnd": 375.6}, {"id": "c001_f000122", "text": "We seek the number that, when multiplied by 3, gives us 15.", "begin": 375.6, "end": 379.0, "localBegin": 375.6, "localEnd": 379.0}, {"id": "c001_f000123", "text": "Since:", "begin": 379.0, "end": 379.92, "localBegin": 379.0, "localEnd": 379.92}, {"id": "c001_f000124", "text": "15 = 3 \\times 5", "begin": 379.92, "end": 381.6, "localBegin": 379.92, "localEnd": 381.6}, {"id": "c001_f000125", "text": "the number we are looking for is 5.", "begin": 381.6, "end": 383.32, "localBegin": 381.6, "localEnd": 383.32}, {"id": "c001_f000126", "text": "To use algebra to find (x), we divide both sides of the equation by 3.", "begin": 383.32, "end": 387.88, "localBegin": 383.32, "localEnd": 387.88}, {"id": "c001_f000127", "text": "This leaves (x) alone on the left:", "begin": 387.88, "end": 390.4, "localBegin": 387.88, "localEnd": 390.4}, {"id": "c001_f000128", "text": "\\frac{3x}{3} = \\frac{15}{3}", "begin": 390.4, "end": 392.44, "localBegin": 390.4, "localEnd": 392.44}, {"id": "c001_f000129", "text": "Since:", "begin": 392.44, "end": 393.36, "localBegin": 392.44, "localEnd": 393.36}, {"id": "c001_f000130", "text": "\\frac{3x}{3} = x", "begin": 393.36, "end": 395.24, "localBegin": 393.36, "localEnd": 395.24}, {"id": "c001_f000131", "text": "and:", "begin": 395.24, "end": 395.84, "localBegin": 395.24, "localEnd": 395.84}, {"id": "c001_f000132", "text": "\\frac{15}{3} = 5", "begin": 395.84, "end": 398.88, "localBegin": 395.84, "localEnd": 398.88}, {"id": "c001_f000133", "text": "we have:", "begin": 398.88, "end": 399.32, "localBegin": 398.88, "localEnd": 399.32}, {"id": "c001_f000134", "text": "x = 5", "begin": 399.32, "end": 401.44, "localBegin": 399.32, "localEnd": 401.44}, {"id": "c001_f000135", "text": "In this solution we used division to change the coefficient of (x) from 3 to 1.", "begin": 401.44, "end": 406.52, "localBegin": 401.44, "localEnd": 406.52}, {"id": "c001_f000136", "text": "We could also have viewed this as multiplying both sides of the equation by the reciprocal of the coefficient of (x), or (1/3).", "begin": 406.52, "end": 414.4, "localBegin": 406.52, "localEnd": 414.4}, {"id": "c001_f000137", "text": "Important:", "begin": 414.4, "end": 415.96, "localBegin": 414.4, "localEnd": 415.96}, {"id": "c001_f000138", "text": "When the variable in a linear equation has a coefficient besides 1, we can multiply both sides of the equation by the reciprocal of the variable’s coefficient to help isolate the variable.", "begin": 415.96, "end": 425.36, "localBegin": 415.96, "localEnd": 425.36}, {"id": "c001_f000139", "text": "Problem 3.6", "begin": 425.36, "end": 426.76, "localBegin": 425.36, "localEnd": 426.76}, {"id": "c001_f000140", "text": "Solve the following equations:", "begin": 426.76, "end": 427.76, "localBegin": 426.76, "localEnd": 427.76}, {"id": "c001_f000141", "text": "(a)", "begin": 427.76, "end": 428.28, "localBegin": 427.76, "localEnd": 428.28}, {"id": "c001_f000142", "text": "4x = 20", "begin": 428.28, "end": 429.6, "localBegin": 428.28, "localEnd": 429.6}, {"id": "c001_f000143", "text": "(b)", "begin": 429.6, "end": 429.96, "localBegin": 429.6, "localEnd": 429.96}, {"id": "c001_f000144", "text": "3z = -8", "begin": 429.96, "end": 430.96, "localBegin": 429.96, "localEnd": 430.96}, {"id": "c001_f000145", "text": "(c)", "begin": 430.96, "end": 431.24, "localBegin": 430.96, "localEnd": 431.24}, {"id": "c001_f000146", "text": "15 = -2y", "begin": 431.24, "end": 432.6, "localBegin": 431.24, "localEnd": 432.6}, {"id": "c001_f000147", "text": "(d)", "begin": 432.6, "end": 433.52, "localBegin": 432.6, "localEnd": 433.52}, {"id": "c001_f000148", "text": "\\frac{a}{9} = \\frac{2}{3}", "begin": 433.52, "end": 436.12, "localBegin": 433.52, "localEnd": 436.12}, {"id": "c001_f000149", "text": "(e)", "begin": 436.12, "end": 436.76, "localBegin": 436.12, "localEnd": 436.76}, {"id": "c001_f000150", "text": "-\\frac{2r}{5} = 12", "begin": 436.76, "end": 438.8, "localBegin": 436.76, "localEnd": 438.8}, {"id": "c001_f000151", "text": "Solution for Problem 3.6:", "begin": 438.8, "end": 440.64, "localBegin": 438.8, "localEnd": 440.64}, {"id": "c001_f000152", "text": "(a)", "begin": 440.64, "end": 441.16, "localBegin": 440.64, "localEnd": 441.16}, {"id": "c001_f000153", "text": "We isolate (x) by dividing both sides of the equation by 4:", "begin": 441.16, "end": 443.88, "localBegin": 441.16, "localEnd": 443.88}, {"id": "c001_f000154", "text": "\\frac{4x}{4} = \\frac{20}{4}", "begin": 443.88, "end": 446.56, "localBegin": 443.88, "localEnd": 446.56}, {"id": "c001_f000155", "text": "Since:", "begin": 446.56, "end": 447.36, "localBegin": 446.56, "localEnd": 447.36}, {"id": "c001_f000156", "text": "\\frac{4x}{4} = x", "begin": 447.36, "end": 449.08, "localBegin": 447.36, "localEnd": 449.08}, {"id": "c001_f000157", "text": "and:", "begin": 449.08, "end": 449.68, "localBegin": 449.08, "localEnd": 449.68}, {"id": "c001_f000158", "text": "\\frac{20}{4} = 5", "begin": 449.68, "end": 450.6, "localBegin": 449.68, "localEnd": 450.6}, {"id": "c001_f000159", "text": "we have:", "begin": 450.6, "end": 450.84, "localBegin": 450.6, "localEnd": 450.84}, {"id": "c001_f000160", "text": "x = 5", "begin": 450.84, "end": 451.64, "localBegin": 450.84, "localEnd": 451.64}, {"id": "c001_f000161", "text": "as our solution.", "begin": 451.64, "end": 452.4, "localBegin": 451.64, "localEnd": 452.4}, {"id": "c001_f000162", "text": "(b)", "begin": 452.4, "end": 453.08, "localBegin": 452.4, "localEnd": 453.08}, {"id": "c001_f000163", "text": "We divide both sides by 3 to find:", "begin": 453.08, "end": 454.92, "localBegin": 453.08, "localEnd": 454.92}, {"id": "c001_f000164", "text": "z = -\\frac{8}{3}", "begin": 454.92, "end": 456.28, "localBegin": 454.92, "localEnd": 456.28}, {"id": "c001_f000165", "text": "(c)", "begin": 456.28, "end": 457.0, "localBegin": 456.28, "localEnd": 457.0}, {"id": "c001_f000166", "text": "We divide both sides by (-2) to get:", "begin": 457.0, "end": 459.92, "localBegin": 457.0, "localEnd": 459.92}, {"id": "c001_f000167", "text": "-\\frac{15}{2} = y", "begin": 459.92, "end": 462.16, "localBegin": 459.92, "localEnd": 462.16}, {"id": "c001_f000168", "text": "So our solution is:", "begin": 462.16, "end": 464.36, "localBegin": 462.16, "localEnd": 464.36}, {"id": "c001_f000169", "text": "y = -\\frac{15}{2}", "begin": 464.36, "end": 466.32, "localBegin": 464.36, "localEnd": 466.32}, {"id": "c001_f000170", "text": "(d)", "begin": 466.32, "end": 466.32, "localBegin": 466.32, "localEnd": 466.32}, {"id": "c001_f000171", "text": "We multiply both sides by 9 to find that:", "begin": 466.32, "end": 468.44, "localBegin": 466.32, "localEnd": 468.44}, {"id": "c001_f000172", "text": "a = \\left(\\frac{2}{3}\\right)(9) = 6", "begin": 468.44, "end": 471.56, "localBegin": 468.44, "localEnd": 471.56}, {"id": "c001_f000173", "text": "(e)", "begin": 471.56, "end": 472.72, "localBegin": 471.56, "localEnd": 472.72}, {"id": "c001_f000174", "text": "We wish to get rid of the coefficient of (r), so we multiply by the reciprocal of the coefficient:", "begin": 472.72, "end": 476.72, "localBegin": 472.72, "localEnd": 476.72}, {"id": "c001_f000175", "text": "\\left(-\\frac{5}{2}\\right)\\left(-\\frac{2r}{5}\\right)", "begin": 476.72, "end": 480.04, "localBegin": 476.72, "localEnd": 480.04}, {"id": "c001_f000176", "text": "\\left(-\\frac{5}{2}\\right)12", "begin": 480.04, "end": 481.96, "localBegin": 480.04, "localEnd": 481.96}, {"id": "c001_f000177", "text": "Make sure you see why we must multiply by (-\\frac{5}{2}), not just (\\frac{5}{2}).", "begin": 481.96, "end": 487.2, "localBegin": 481.96, "localEnd": 487.2}, {"id": "c001_f000178", "text": "On the left we have only (r) remaining, since:", "begin": 487.2, "end": 489.84, "localBegin": 487.2, "localEnd": 489.84}, {"id": "c001_f000179", "text": "\\left(-\\frac{5}{2}\\right)\\left(-\\frac{2}{5}\\right) = 1", "begin": 489.84, "end": 493.68, "localBegin": 489.84, "localEnd": 493.68}, {"id": "c001_f000180", "text": "Therefore, we find:", "begin": 493.68, "end": 495.32, "localBegin": 493.68, "localEnd": 495.32}, {"id": "c001_f000181", "text": "r = \\left(-\\frac{5}{2}\\right)12 = -30", "begin": 495.32, "end": 498.08, "localBegin": 495.32, "localEnd": 498.08}, {"id": "c001_f000182", "text": "Exercises", "begin": 498.08, "end": 498.88, "localBegin": 498.08, "localEnd": 498.88}, {"id": "c001_f000183", "text": "3.1.1 Solve each of the following equations:", "begin": 498.88, "end": 501.6, "localBegin": 498.88, "localEnd": 501.6}, {"id": "c001_f000184", "text": "(a)", "begin": 501.6, "end": 502.84, "localBegin": 501.6, "localEnd": 502.84}, {"id": "c001_f000185", "text": "x - 7 = 14", "begin": 502.84, "end": 504.12, "localBegin": 502.84, "localEnd": 504.12}, {"id": "c001_f000186", "text": "(b)", "begin": 504.12, "end": 504.76, "localBegin": 504.12, "localEnd": 504.76}, {"id": "c001_f000187", "text": "19 - 3 = 2 + r", "begin": 504.76, "end": 506.72, "localBegin": 504.76, "localEnd": 506.72}, {"id": "c001_f000188", "text": "(c)", "begin": 506.72, "end": 507.76, "localBegin": 506.72, "localEnd": 507.76}, {"id": "c001_f000189", "text": "-3 + y = 7 - 4.5", "begin": 507.76, "end": 510.08, "localBegin": 507.76, "localEnd": 510.08}, {"id": "c001_f000190", "text": "(d)", "begin": 510.08, "end": 510.36, "localBegin": 510.08, "localEnd": 510.36}, {"id": "c001_f000191", "text": "\\frac{1}{3} - 3 = \\frac{2}{3} + x", "begin": 510.36, "end": 514.04, "localBegin": 510.36, "localEnd": 514.04}, {"id": "c001_f000192", "text": "3.1.2 Solve each of the following equations:", "begin": 514.04, "end": 517.04, "localBegin": 514.04, "localEnd": 517.04}, {"id": "c001_f000193", "text": "(a)", "begin": 517.04, "end": 517.68, "localBegin": 517.04, "localEnd": 517.68}, {"id": "c001_f000194", "text": "3x = 24", "begin": 517.68, "end": 518.92, "localBegin": 517.68, "localEnd": 518.92}, {"id": "c001_f000195", "text": "(b)", "begin": 518.92, "end": 519.44, "localBegin": 518.92, "localEnd": 519.44}, {"id": "c001_f000196", "text": "-1.2 = 2r", "begin": 519.44, "end": 521.04, "localBegin": 519.44, "localEnd": 521.04}, {"id": "c001_f000197", "text": "(c)", "begin": 521.04, "end": 521.68, "localBegin": 521.04, "localEnd": 521.68}, {"id": "c001_f000198", "text": "\\frac{y}{3} = \\frac{2}{9}", "begin": 521.68, "end": 523.68, "localBegin": 521.68, "localEnd": 523.68}, {"id": "c001_f000199", "text": "(d)", "begin": 523.68, "end": 523.68, "localBegin": 523.68, "localEnd": 523.68}, {"id": "c001_f000200", "text": "-\\frac{3s}{8} = -6", "begin": 523.68, "end": 525.24, "localBegin": 523.68, "localEnd": 525.24}, {"id": "c001_f000201", "text": "3.1.3", "begin": 525.24, "end": 526.96, "localBegin": 525.24, "localEnd": 526.96}, {"id": "c001_f000202", "text": "Find (x) if:", "begin": 526.96, "end": 527.8, "localBegin": 526.96, "localEnd": 527.8}, {"id": "c001_f000203", "text": "\\frac{x - 1}{3} = 5", "begin": 527.8, "end": 529.64, "localBegin": 527.8, "localEnd": 529.64}, {"id": "c001_f000204", "text": "Hints: 54", "begin": 529.64, "end": 530.96, "localBegin": 529.64, "localEnd": 530.96}, {"id": "c001_f000205", "text": "3.1.4", "begin": 530.96, "end": 531.4, "localBegin": 530.96, "localEnd": 531.4}, {"id": "c001_f000206", "text": "Find (r) if:", "begin": 531.4, "end": 532.12, "localBegin": 531.4, "localEnd": 532.12}, {"id": "c001_f000207", "text": "3(r - 5) = 24", "begin": 532.12, "end": 533.64, "localBegin": 532.12, "localEnd": 533.64}, {"id": "c001_f000208", "text": "3.1.5★", "begin": 533.64, "end": 535.28, "localBegin": 533.64, "localEnd": 535.28}, {"id": "c001_f000209", "text": "Find (a) if (x = 3) is a solution to the equation:", "begin": 535.28, "end": 537.56, "localBegin": 535.28, "localEnd": 537.56}, {"id": "c001_f000210", "text": "x/a = 7", "begin": 537.56, "end": 538.76, "localBegin": 537.56, "localEnd": 538.76}, {"id": "c001_f000211", "text": "Hints: 48", "begin": 538.76, "end": 539.64, "localBegin": 538.76, "localEnd": 539.64}]}], "screenshots": ["screenshots/page_001.png", "screenshots/page_002.png", "screenshots/page_003.png", "screenshots/page_004.png", "screenshots/page_005.png", "screenshots/page_006.png"]};
+    const PROGRESS_KEY = `aligned-reader-progress:${manifest.title}`;
+    const audio = document.getElementById('audio');
+    const chapterList = document.getElementById('chapterList');
+    const reader = document.getElementById('reader');
+    const chapterTitle = document.getElementById('chapterTitle');
+    const playButton = document.getElementById('playButton');
+    const prevButton = document.getElementById('prevButton');
+    const nextButton = document.getElementById('nextButton');
+    const seekBar = document.getElementById('seekBar');
+    const timeLabel = document.getElementById('timeLabel');
+    const chapterTime = document.getElementById('chapterTime');
+    let currentIndex = 0;
+    let currentParagraphId = null;
+    const audioObjectUrls = new Map();
+
+    function saveProgress(paragraph) {
+      if (!paragraph) return;
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+        chapterIndex: currentIndex,
+        paragraphId: paragraph.id,
+        currentTime: paragraph.localBegin,
+      }));
+    }
+
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null');
+      } catch {
+        return null;
+      }
+    }
+
+    function formatTime(seconds) {
+      seconds = Math.max(0, Math.floor(seconds || 0));
+      const h = Math.floor(seconds / 3600);
+      const m = Math.floor((seconds % 3600) / 60);
+      const s = seconds % 60;
+      return h ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function hasMathText(text) {
+      return /\\(?:frac|sqrt|left|right|times)\b|\^[A-Za-z0-9{]/.test(text);
+    }
+
+    function renderMathText(text) {
+      let rendered = escapeHtml(text);
+      rendered = rendered
+        .replace(/\\left/g, '')
+        .replace(/\\right/g, '')
+        .replace(/\\times/g, '×')
+        .replace(/\\sqrt\{([^{}]+)\}/g, '<span class="math-sqrt"><span class="math-radicand">$1</span></span>')
+        .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="math-frac"><span class="math-num">$1</span><span class="math-den">$2</span></span>')
+        .replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>')
+        .replace(/\^([A-Za-z0-9+-]+)/g, '<sup>$1</sup>');
+      return rendered;
+    }
+
+    function createParagraphNode(paragraph) {
+      const node = document.createElement('p');
+      node.className = 'paragraph';
+      node.id = paragraph.id;
+      if (hasMathText(paragraph.text)) {
+        node.classList.add('math');
+      }
+      node.innerHTML = renderMathText(paragraph.text);
+      node.addEventListener('click', () => {
+        saveProgress(paragraph);
+        audio.currentTime = paragraph.localBegin;
+        audio.play().catch(() => null);
+      });
+      return node;
+    }
+
+    function renderPageSpread(chapter) {
+      const screenshots = chapter.screenshots || manifest.screenshots || [];
+      if (!screenshots.length) {
+        reader.classList.remove('with-screenshots');
+        chapter.paragraphs.forEach((paragraph) => {
+          reader.appendChild(createParagraphNode(paragraph));
+        });
+        return;
+      }
+
+      reader.classList.add('with-screenshots');
+      const perPage = Math.ceil(chapter.paragraphs.length / screenshots.length);
+      screenshots.forEach((screenshot, index) => {
+        const page = document.createElement('section');
+        page.className = 'page-layer';
+        page.style.backgroundImage = `url("${screenshot}")`;
+        const start = index * perPage;
+        const end = Math.min(start + perPage, chapter.paragraphs.length);
+        chapter.paragraphs.slice(start, end).forEach((paragraph) => {
+          const node = createParagraphNode(paragraph);
+          page.appendChild(node);
+        });
+        reader.appendChild(page);
+      });
+    }
+
+    function renderNav() {
+      chapterList.innerHTML = '';
+      manifest.chapters.forEach((chapter, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'chapter-link' + (index === currentIndex ? ' active' : '');
+        const number = chapter.kind === 'chapter' ? String(chapter.number).padStart(2, '0') : '--';
+        button.innerHTML = `<span class="chapter-number">${number}</span><span>${chapter.title}</span>`;
+        button.addEventListener('click', () => loadChapter(index, true));
+        chapterList.appendChild(button);
+      });
+    }
+
+    function chapterAudioStart(chapter) {
+      return chapter.audioStart || 0;
+    }
+
+    async function setAudioSource(source) {
+      if (audio.dataset.rawSource === source) {
+        return false;
+      }
+      audio.dataset.rawSource = source;
+      if (audioObjectUrls.has(source)) {
+        audio.src = audioObjectUrls.get(source);
+        return true;
+      }
+      try {
+        const response = await fetch(source);
+        if (!response.ok) {
+          throw new Error(`Unable to load audio: ${response.status}`);
+        }
+        const blob = await response.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        audioObjectUrls.set(source, objectUrl);
+        audio.src = objectUrl;
+      } catch {
+        audio.src = source;
+      }
+      return true;
+    }
+
+    async function loadChapter(index, autoplay = false, seek = true) {
+      currentIndex = Math.max(0, Math.min(index, manifest.chapters.length - 1));
+      const chapter = manifest.chapters[currentIndex];
+      currentParagraphId = null;
+      const sourceChanged = await setAudioSource(chapter.audio);
+      chapterTitle.textContent = chapter.kind === 'chapter' ? `Chapter ${chapter.number}. ${chapter.title}` : chapter.title;
+      reader.innerHTML = '';
+      reader.classList.remove('with-screenshots');
+      if (chapter.paragraphs.length) {
+        renderPageSpread(chapter);
+      } else {
+        const node = document.createElement('p');
+        node.className = 'outro';
+        node.textContent = 'Audio outro';
+        reader.appendChild(node);
+      }
+      renderNav();
+      updateTimes();
+      const startPlayback = () => {
+        if (seek) {
+          audio.currentTime = chapterAudioStart(chapter);
+        }
+        if (autoplay) {
+          audio.play();
+        }
+      };
+      if (sourceChanged && audio.readyState < 1) {
+        audio.addEventListener('loadedmetadata', startPlayback, { once: true });
+      } else {
+        startPlayback();
+      }
+    }
+
+    function updateTimes() {
+      const chapter = manifest.chapters[currentIndex];
+      const audioClock = audio.currentTime || 0;
+      const local = Math.max(0, audioClock - chapterAudioStart(chapter));
+      timeLabel.textContent = `${formatTime(chapter.start + local)} / ${formatTime(manifest.duration)}`;
+      chapterTime.textContent = `${formatTime(local)} / ${formatTime(chapter.duration)}`;
+      seekBar.value = chapter.duration ? String(Math.round((local / chapter.duration) * 1000)) : '0';
+      updateHighlight(audioClock);
+      const nextChapter = manifest.chapters[currentIndex + 1];
+      if (!audio.paused && nextChapter && nextChapter.audio === chapter.audio && local >= chapter.duration - 0.15) {
+        loadChapter(currentIndex + 1, true, false);
+      }
+    }
+
+    function updateHighlight(local) {
+      const chapter = manifest.chapters[currentIndex];
+      let paragraph = null;
+      for (let index = chapter.paragraphs.length - 1; index >= 0; index -= 1) {
+        const item = chapter.paragraphs[index];
+        if (local >= item.localBegin && local < item.localEnd) {
+          paragraph = item;
+          break;
+        }
+      }
+      const nextId = paragraph ? paragraph.id : null;
+      if (nextId === currentParagraphId) return;
+      if (currentParagraphId) {
+        document.getElementById(currentParagraphId)?.classList.remove('active');
+      }
+      currentParagraphId = nextId;
+      if (currentParagraphId) {
+        const node = document.getElementById(currentParagraphId);
+        node?.classList.add('active');
+        node?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        saveProgress(paragraph);
+      }
+    }
+
+    playButton.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    });
+    prevButton.addEventListener('click', () => loadChapter(currentIndex - 1, !audio.paused));
+    nextButton.addEventListener('click', () => loadChapter(currentIndex + 1, !audio.paused));
+    seekBar.addEventListener('input', () => {
+      const chapter = manifest.chapters[currentIndex];
+      audio.currentTime = chapterAudioStart(chapter) + (Number(seekBar.value) / 1000) * chapter.duration;
+    });
+    audio.addEventListener('play', () => playButton.textContent = 'Pause');
+    audio.addEventListener('pause', () => playButton.textContent = 'Play');
+    audio.addEventListener('timeupdate', updateTimes);
+    audio.addEventListener('loadedmetadata', updateTimes);
+    audio.addEventListener('ended', () => {
+      if (currentIndex < manifest.chapters.length - 1) {
+        loadChapter(currentIndex + 1, true);
+      }
+    });
+
+    const initialProgress = loadProgress();
+    if (initialProgress && Number.isInteger(initialProgress.chapterIndex)) {
+      loadChapter(initialProgress.chapterIndex, false);
+      if (Number.isFinite(initialProgress.currentTime)) {
+        audio.addEventListener('loadedmetadata', () => audio.currentTime = initialProgress.currentTime, { once: true });
+      }
+    } else {
+      loadChapter(0, false);
+    }
+  </script>
+</body>
+</html>

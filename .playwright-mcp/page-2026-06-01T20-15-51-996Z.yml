@@ -1,0 +1,16 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - paragraph [ref=e4]: One-Variable Linear Equations
+      - navigation
+    - main [ref=e5]:
+      - generic [ref=e6]:
+        - heading [level=1]
+        - generic [ref=e7]: 0:00 / 0:00
+      - article [ref=e8]
+  - generic [ref=e9]:
+    - button "Prev" [ref=e10] [cursor=pointer]
+    - button "Play" [ref=e11] [cursor=pointer]
+    - button "Next" [ref=e12] [cursor=pointer]
+    - slider "Seek" [ref=e13]: "0"
+    - generic [ref=e14]: 0:00

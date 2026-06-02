@@ -1,0 +1,2114 @@
+{
+ "fragments": [
+  {
+   "begin": "0.000",
+   "children": [],
+   "end": "3.080",
+   "id": "f000001",
+   "language": "eng",
+   "lines": [
+    "CHAPTER 3"
+   ]
+  },
+  {
+   "begin": "3.080",
+   "children": [],
+   "end": "5.520",
+   "id": "f000002",
+   "language": "eng",
+   "lines": [
+    "One-Variable Linear Equations"
+   ]
+  },
+  {
+   "begin": "5.520",
+   "children": [],
+   "end": "12.680",
+   "id": "f000003",
+   "language": "eng",
+   "lines": [
+    "In Section 1.5 we described equations as mathematical \u201cscales\u201d that tell us that two expressions have the same value."
+   ]
+  },
+  {
+   "begin": "12.680",
+   "children": [],
+   "end": "17.640",
+   "id": "f000004",
+   "language": "eng",
+   "lines": [
+    "We also saw various ways we can manipulate equations to give other valid equations."
+   ]
+  },
+  {
+   "begin": "17.640",
+   "children": [],
+   "end": "23.200",
+   "id": "f000005",
+   "language": "eng",
+   "lines": [
+    "In this chapter, we explore using these manipulations to solve one-variable linear equations."
+   ]
+  },
+  {
+   "begin": "23.200",
+   "children": [],
+   "end": "28.720",
+   "id": "f000006",
+   "language": "eng",
+   "lines": [
+    "By \u201csolving\u201d an equation, we mean finding all values of the variable for which the equation is true."
+   ]
+  },
+  {
+   "begin": "28.720",
+   "children": [],
+   "end": "36.440",
+   "id": "f000007",
+   "language": "eng",
+   "lines": [
+    "The \u201cone-variable\u201d in \u201cone-variable linear equation\u201d means that only one variable appears in the equation, though it may appear multiple times."
+   ]
+  },
+  {
+   "begin": "36.440",
+   "children": [],
+   "end": "41.360",
+   "id": "f000008",
+   "language": "eng",
+   "lines": [
+    "The \u201clinear\u201d means that the variable only appears as a constant times the first power of the variable."
+   ]
+  },
+  {
+   "begin": "41.360",
+   "children": [],
+   "end": "45.200",
+   "id": "f000009",
+   "language": "eng",
+   "lines": [
+    "For example, the following are one-variable linear equations:"
+   ]
+  },
+  {
+   "begin": "45.200",
+   "children": [],
+   "end": "47.560",
+   "id": "f000010",
+   "language": "eng",
+   "lines": [
+    "3x + 5 = 6"
+   ]
+  },
+  {
+   "begin": "47.560",
+   "children": [],
+   "end": "51.960",
+   "id": "f000011",
+   "language": "eng",
+   "lines": [
+    "2 - 7y = 5 + 3y"
+   ]
+  },
+  {
+   "begin": "51.960",
+   "children": [],
+   "end": "55.320",
+   "id": "f000012",
+   "language": "eng",
+   "lines": [
+    "32.1a - 14a = 7a - 7"
+   ]
+  },
+  {
+   "begin": "55.320",
+   "children": [],
+   "end": "58.080",
+   "id": "f000013",
+   "language": "eng",
+   "lines": [
+    "\\frac{b}{3} - \\frac{2}{7} = b"
+   ]
+  },
+  {
+   "begin": "58.080",
+   "children": [],
+   "end": "60.240",
+   "id": "f000014",
+   "language": "eng",
+   "lines": [
+    "The following are not linear equations:"
+   ]
+  },
+  {
+   "begin": "60.240",
+   "children": [],
+   "end": "62.320",
+   "id": "f000015",
+   "language": "eng",
+   "lines": [
+    "x^2 - 3x = 4"
+   ]
+  },
+  {
+   "begin": "62.320",
+   "children": [],
+   "end": "64.280",
+   "id": "f000016",
+   "language": "eng",
+   "lines": [
+    "\\frac{1}{z - 8} + z = 2 + z"
+   ]
+  },
+  {
+   "begin": "64.280",
+   "children": [],
+   "end": "67.800",
+   "id": "f000017",
+   "language": "eng",
+   "lines": [
+    "\\sqrt{r} + \\sqrt{r + 5} = 5"
+   ]
+  },
+  {
+   "begin": "67.800",
+   "children": [],
+   "end": "70.360",
+   "id": "f000018",
+   "language": "eng",
+   "lines": [
+    "3.1 Solving Linear Equations I"
+   ]
+  },
+  {
+   "begin": "70.360",
+   "children": [],
+   "end": "75.680",
+   "id": "f000019",
+   "language": "eng",
+   "lines": [
+    "In this section we learn how to solve linear equations by isolating the variable in the equation."
+   ]
+  },
+  {
+   "begin": "75.680",
+   "children": [],
+   "end": "79.960",
+   "id": "f000020",
+   "language": "eng",
+   "lines": [
+    "We do so by using many of the equation manipulations we learned in Section 1.5."
+   ]
+  },
+  {
+   "begin": "79.960",
+   "children": [],
+   "end": "82.560",
+   "id": "f000021",
+   "language": "eng",
+   "lines": [
+    "Problem 3.1"
+   ]
+  },
+  {
+   "begin": "82.560",
+   "children": [],
+   "end": "85.000",
+   "id": "f000022",
+   "language": "eng",
+   "lines": [
+    "My sister has 3 fewer books than I do."
+   ]
+  },
+  {
+   "begin": "85.000",
+   "children": [],
+   "end": "87.960",
+   "id": "f000023",
+   "language": "eng",
+   "lines": [
+    "If she has 6 books, then how many books do I have?"
+   ]
+  },
+  {
+   "begin": "87.960",
+   "children": [],
+   "end": "90.320",
+   "id": "f000024",
+   "language": "eng",
+   "lines": [
+    "Solution for Problem 3.1:"
+   ]
+  },
+  {
+   "begin": "90.320",
+   "children": [],
+   "end": "95.320",
+   "id": "f000025",
+   "language": "eng",
+   "lines": [
+    "Since my sister has 3 fewer books than I have, I must have 3 more books than she does."
+   ]
+  },
+  {
+   "begin": "95.320",
+   "children": [],
+   "end": "99.880",
+   "id": "f000026",
+   "language": "eng",
+   "lines": [
+    "She has 6 books, so I have (6 + 3 = 9) books."
+   ]
+  },
+  {
+   "begin": "99.880",
+   "children": [],
+   "end": "103.560",
+   "id": "f000027",
+   "language": "eng",
+   "lines": [
+    "You might be wondering what this problem has to do with linear equations."
+   ]
+  },
+  {
+   "begin": "103.560",
+   "children": [],
+   "end": "106.680",
+   "id": "f000028",
+   "language": "eng",
+   "lines": [
+    "The problem describes a simple linear equation."
+   ]
+  },
+  {
+   "begin": "106.680",
+   "children": [],
+   "end": "113.840",
+   "id": "f000029",
+   "language": "eng",
+   "lines": [
+    "If we let the number of books I have be (x), then my sister has (x - 3) books because she has 3 fewer books than I do."
+   ]
+  },
+  {
+   "begin": "113.840",
+   "children": [],
+   "end": "116.000",
+   "id": "f000030",
+   "language": "eng",
+   "lines": [
+    "But we also know that she has 6 books."
+   ]
+  },
+  {
+   "begin": "116.000",
+   "children": [],
+   "end": "120.920",
+   "id": "f000031",
+   "language": "eng",
+   "lines": [
+    "Since (x - 3) and 6 both describe the number of books my sister has, they must be equal:"
+   ]
+  },
+  {
+   "begin": "120.920",
+   "children": [],
+   "end": "123.600",
+   "id": "f000032",
+   "language": "eng",
+   "lines": [
+    "x - 3 = 6"
+   ]
+  },
+  {
+   "begin": "123.600",
+   "children": [],
+   "end": "126.120",
+   "id": "f000033",
+   "language": "eng",
+   "lines": [
+    "There are a number of ways to solve this simple linear equation."
+   ]
+  },
+  {
+   "begin": "126.120",
+   "children": [],
+   "end": "127.960",
+   "id": "f000034",
+   "language": "eng",
+   "lines": [
+    "Problem 3.2"
+   ]
+  },
+  {
+   "begin": "127.960",
+   "children": [],
+   "end": "129.040",
+   "id": "f000035",
+   "language": "eng",
+   "lines": [
+    "Solve the equation:"
+   ]
+  },
+  {
+   "begin": "129.040",
+   "children": [],
+   "end": "132.160",
+   "id": "f000036",
+   "language": "eng",
+   "lines": [
+    "x - 3 = 6"
+   ]
+  },
+  {
+   "begin": "132.160",
+   "children": [],
+   "end": "134.200",
+   "id": "f000037",
+   "language": "eng",
+   "lines": [
+    "Solution for Problem 3.2:"
+   ]
+  },
+  {
+   "begin": "134.200",
+   "children": [],
+   "end": "135.960",
+   "id": "f000038",
+   "language": "eng",
+   "lines": [
+    "We present three different solutions."
+   ]
+  },
+  {
+   "begin": "135.960",
+   "children": [],
+   "end": "136.680",
+   "id": "f000039",
+   "language": "eng",
+   "lines": [
+    "Inspection."
+   ]
+  },
+  {
+   "begin": "136.680",
+   "children": [],
+   "end": "140.160",
+   "id": "f000040",
+   "language": "eng",
+   "lines": [
+    "The equation means that 3 less than (x) equals 6."
+   ]
+  },
+  {
+   "begin": "140.160",
+   "children": [],
+   "end": "144.560",
+   "id": "f000041",
+   "language": "eng",
+   "lines": [
+    "Since 6 is 3 less than (x), (x) must be 3 more than 6."
+   ]
+  },
+  {
+   "begin": "144.560",
+   "children": [],
+   "end": "146.960",
+   "id": "f000042",
+   "language": "eng",
+   "lines": [
+    "Therefore, (x) equals 9."
+   ]
+  },
+  {
+   "begin": "146.960",
+   "children": [],
+   "end": "148.280",
+   "id": "f000043",
+   "language": "eng",
+   "lines": [
+    "Number Line."
+   ]
+  },
+  {
+   "begin": "148.280",
+   "children": [],
+   "end": "154.720",
+   "id": "f000044",
+   "language": "eng",
+   "lines": [
+    "If we consider the number line, the equation (x - 3 = 6) tells us that 6 is 3 steps to the left of (x)."
+   ]
+  },
+  {
+   "begin": "154.720",
+   "children": [],
+   "end": "159.160",
+   "id": "f000045",
+   "language": "eng",
+   "lines": [
+    "This means that (x) is 3 steps to the right of 6, so (x) is 9."
+   ]
+  },
+  {
+   "begin": "159.160",
+   "children": [],
+   "end": "159.600",
+   "id": "f000046",
+   "language": "eng",
+   "lines": [
+    "Algebra."
+   ]
+  },
+  {
+   "begin": "159.600",
+   "children": [],
+   "end": "163.760",
+   "id": "f000047",
+   "language": "eng",
+   "lines": [
+    "To solve the equation, we manipulate it until it reads (x =) some number."
+   ]
+  },
+  {
+   "begin": "163.760",
+   "children": [],
+   "end": "166.520",
+   "id": "f000048",
+   "language": "eng",
+   "lines": [
+    "Therefore, we must get (x) alone on one side of the equation."
+   ]
+  },
+  {
+   "begin": "166.520",
+   "children": [],
+   "end": "171.720",
+   "id": "f000049",
+   "language": "eng",
+   "lines": [
+    "To do so, we eliminate the (-3) on the left side by adding 3 to both sides of the equation:"
+   ]
+  },
+  {
+   "begin": "171.720",
+   "children": [],
+   "end": "173.000",
+   "id": "f000050",
+   "language": "eng",
+   "lines": [
+    "x - 3 = 6"
+   ]
+  },
+  {
+   "begin": "173.000",
+   "children": [],
+   "end": "175.120",
+   "id": "f000051",
+   "language": "eng",
+   "lines": [
+    "+3 = +3"
+   ]
+  },
+  {
+   "begin": "175.120",
+   "children": [],
+   "end": "176.840",
+   "id": "f000052",
+   "language": "eng",
+   "lines": [
+    "x = 9"
+   ]
+  },
+  {
+   "begin": "176.840",
+   "children": [],
+   "end": "182.480",
+   "id": "f000053",
+   "language": "eng",
+   "lines": [
+    "The solution to the equation (x - 3 = 6) is therefore (x = 9)."
+   ]
+  },
+  {
+   "begin": "182.480",
+   "children": [],
+   "end": "186.280",
+   "id": "f000054",
+   "language": "eng",
+   "lines": [
+    "We can check our answer by plugging our solution back in to the original equation:"
+   ]
+  },
+  {
+   "begin": "186.280",
+   "children": [],
+   "end": "188.560",
+   "id": "f000055",
+   "language": "eng",
+   "lines": [
+    "9 - 3 = 6"
+   ]
+  },
+  {
+   "begin": "188.560",
+   "children": [],
+   "end": "190.800",
+   "id": "f000056",
+   "language": "eng",
+   "lines": [
+    "This equation is true, so our solution works."
+   ]
+  },
+  {
+   "begin": "190.800",
+   "children": [],
+   "end": "197.200",
+   "id": "f000057",
+   "language": "eng",
+   "lines": [
+    "Perhaps you noticed that each of our three solution approaches comes down to the same key step, adding 3 to 6 to get our answer."
+   ]
+  },
+  {
+   "begin": "197.200",
+   "children": [],
+   "end": "202.600",
+   "id": "f000058",
+   "language": "eng",
+   "lines": [
+    "The first uses words, the second uses pictures, the third uses algebra."
+   ]
+  },
+  {
+   "begin": "202.600",
+   "children": [],
+   "end": "205.280",
+   "id": "f000059",
+   "language": "eng",
+   "lines": [
+    "Concept:"
+   ]
+  },
+  {
+   "begin": "205.280",
+   "children": [],
+   "end": "211.480",
+   "id": "f000060",
+   "language": "eng",
+   "lines": [
+    "Much of this book is about using algebraic methods to solve equations, as we did in our third solution above."
+   ]
+  },
+  {
+   "begin": "211.480",
+   "children": [],
+   "end": "214.720",
+   "id": "f000061",
+   "language": "eng",
+   "lines": [
+    "However, do not lose track of what equations mean!"
+   ]
+  },
+  {
+   "begin": "214.720",
+   "children": [],
+   "end": "219.400",
+   "id": "f000062",
+   "language": "eng",
+   "lines": [
+    "Basic logic and pictures are very important tools that can help us understand and solve equations."
+   ]
+  },
+  {
+   "begin": "219.400",
+   "children": [],
+   "end": "227.160",
+   "id": "f000063",
+   "language": "eng",
+   "lines": [
+    "While logic and pictures are sometimes helpful in solving equations, algebraic manipulations are by far the most generally useful tools to solve equations."
+   ]
+  },
+  {
+   "begin": "227.160",
+   "children": [],
+   "end": "229.920",
+   "id": "f000064",
+   "language": "eng",
+   "lines": [
+    "Try using algebra to solve the following equations."
+   ]
+  },
+  {
+   "begin": "229.920",
+   "children": [],
+   "end": "232.920",
+   "id": "f000065",
+   "language": "eng",
+   "lines": [
+    "Problem 3.3"
+   ]
+  },
+  {
+   "begin": "232.920",
+   "children": [],
+   "end": "234.280",
+   "id": "f000066",
+   "language": "eng",
+   "lines": [
+    "Solve the following equations:"
+   ]
+  },
+  {
+   "begin": "234.280",
+   "children": [],
+   "end": "234.920",
+   "id": "f000067",
+   "language": "eng",
+   "lines": [
+    "(a)"
+   ]
+  },
+  {
+   "begin": "234.920",
+   "children": [],
+   "end": "236.360",
+   "id": "f000068",
+   "language": "eng",
+   "lines": [
+    "x + 7 = -19"
+   ]
+  },
+  {
+   "begin": "236.360",
+   "children": [],
+   "end": "237.200",
+   "id": "f000069",
+   "language": "eng",
+   "lines": [
+    "(b)"
+   ]
+  },
+  {
+   "begin": "237.200",
+   "children": [],
+   "end": "239.680",
+   "id": "f000070",
+   "language": "eng",
+   "lines": [
+    "x - 2\\frac{3}{5} = 6\\frac{4}{5}"
+   ]
+  },
+  {
+   "begin": "239.680",
+   "children": [],
+   "end": "240.160",
+   "id": "f000071",
+   "language": "eng",
+   "lines": [
+    "(c)"
+   ]
+  },
+  {
+   "begin": "240.160",
+   "children": [],
+   "end": "244.800",
+   "id": "f000072",
+   "language": "eng",
+   "lines": [
+    "-5.1 + 2 = 17 - 3.2 + x + 6.3"
+   ]
+  },
+  {
+   "begin": "244.800",
+   "children": [],
+   "end": "247.120",
+   "id": "f000073",
+   "language": "eng",
+   "lines": [
+    "Solution for Problem 3.3:"
+   ]
+  },
+  {
+   "begin": "247.120",
+   "children": [],
+   "end": "247.120",
+   "id": "f000074",
+   "language": "eng",
+   "lines": [
+    "(a)"
+   ]
+  },
+  {
+   "begin": "247.120",
+   "children": [],
+   "end": "250.680",
+   "id": "f000075",
+   "language": "eng",
+   "lines": [
+    "We can isolate the (x) by subtracting 7 from both sides of the equation:"
+   ]
+  },
+  {
+   "begin": "250.680",
+   "children": [],
+   "end": "252.600",
+   "id": "f000076",
+   "language": "eng",
+   "lines": [
+    "x + 7 = -19"
+   ]
+  },
+  {
+   "begin": "252.600",
+   "children": [],
+   "end": "253.920",
+   "id": "f000077",
+   "language": "eng",
+   "lines": [
+    "-7 = -7"
+   ]
+  },
+  {
+   "begin": "253.920",
+   "children": [],
+   "end": "254.880",
+   "id": "f000078",
+   "language": "eng",
+   "lines": [
+    "x = -26"
+   ]
+  },
+  {
+   "begin": "254.880",
+   "children": [],
+   "end": "258.760",
+   "id": "f000079",
+   "language": "eng",
+   "lines": [
+    "The solution to (x + 7 = -19) is:"
+   ]
+  },
+  {
+   "begin": "258.760",
+   "children": [],
+   "end": "259.880",
+   "id": "f000080",
+   "language": "eng",
+   "lines": [
+    "x = -26"
+   ]
+  },
+  {
+   "begin": "259.880",
+   "children": [],
+   "end": "261.120",
+   "id": "f000081",
+   "language": "eng",
+   "lines": [
+    "(b)"
+   ]
+  },
+  {
+   "begin": "261.120",
+   "children": [],
+   "end": "264.440",
+   "id": "f000082",
+   "language": "eng",
+   "lines": [
+    "We isolate (x) by adding (2\\frac{3}{5}) to both sides:"
+   ]
+  },
+  {
+   "begin": "264.440",
+   "children": [],
+   "end": "267.400",
+   "id": "f000083",
+   "language": "eng",
+   "lines": [
+    "x - 2\\frac{3}{5} = 6\\frac{4}{5}"
+   ]
+  },
+  {
+   "begin": "267.400",
+   "children": [],
+   "end": "272.560",
+   "id": "f000084",
+   "language": "eng",
+   "lines": [
+    "+2\\frac{3}{5} = +2\\frac{3}{5}"
+   ]
+  },
+  {
+   "begin": "272.560",
+   "children": [],
+   "end": "273.920",
+   "id": "f000085",
+   "language": "eng",
+   "lines": [
+    "x = 9\\frac{2}{5}"
+   ]
+  },
+  {
+   "begin": "273.920",
+   "children": [],
+   "end": "276.480",
+   "id": "f000086",
+   "language": "eng",
+   "lines": [
+    "This example shows how algebra can help keep our work organized and simple."
+   ]
+  },
+  {
+   "begin": "276.480",
+   "children": [],
+   "end": "280.840",
+   "id": "f000087",
+   "language": "eng",
+   "lines": [
+    "If we take a logic or picture approach, the fractions might lead to confusion if we\u2019re not careful."
+   ]
+  },
+  {
+   "begin": "280.840",
+   "children": [],
+   "end": "283.760",
+   "id": "f000088",
+   "language": "eng",
+   "lines": [
+    "The algebraic approach makes it very clear how to find the answer."
+   ]
+  },
+  {
+   "begin": "283.760",
+   "children": [],
+   "end": "284.640",
+   "id": "f000089",
+   "language": "eng",
+   "lines": [
+    "(c)"
+   ]
+  },
+  {
+   "begin": "284.640",
+   "children": [],
+   "end": "288.840",
+   "id": "f000090",
+   "language": "eng",
+   "lines": [
+    "We start by simplifying both sides of the equation. The left side is simply:"
+   ]
+  },
+  {
+   "begin": "288.840",
+   "children": [],
+   "end": "292.520",
+   "id": "f000091",
+   "language": "eng",
+   "lines": [
+    "-5.1 + 2 = -3.1"
+   ]
+  },
+  {
+   "begin": "292.520",
+   "children": [],
+   "end": "294.720",
+   "id": "f000092",
+   "language": "eng",
+   "lines": [
+    "On the right side, we combine all the constants:"
+   ]
+  },
+  {
+   "begin": "294.720",
+   "children": [],
+   "end": "302.000",
+   "id": "f000093",
+   "language": "eng",
+   "lines": [
+    "17 - 3.2 + x + 6.3 = x + (17 - 3.2 + 6.3) = x + 20.1"
+   ]
+  },
+  {
+   "begin": "302.000",
+   "children": [],
+   "end": "303.400",
+   "id": "f000094",
+   "language": "eng",
+   "lines": [
+    "Now our equation is:"
+   ]
+  },
+  {
+   "begin": "303.400",
+   "children": [],
+   "end": "305.600",
+   "id": "f000095",
+   "language": "eng",
+   "lines": [
+    "-3.1 = x + 20.1"
+   ]
+  },
+  {
+   "begin": "305.600",
+   "children": [],
+   "end": "309.000",
+   "id": "f000096",
+   "language": "eng",
+   "lines": [
+    "To solve, we isolate (x) by subtracting 20.1 from both sides:"
+   ]
+  },
+  {
+   "begin": "309.000",
+   "children": [],
+   "end": "310.800",
+   "id": "f000097",
+   "language": "eng",
+   "lines": [
+    "-3.1 = x + 20.1"
+   ]
+  },
+  {
+   "begin": "310.800",
+   "children": [],
+   "end": "312.640",
+   "id": "f000098",
+   "language": "eng",
+   "lines": [
+    "-20.1 = -20.1"
+   ]
+  },
+  {
+   "begin": "312.640",
+   "children": [],
+   "end": "314.120",
+   "id": "f000099",
+   "language": "eng",
+   "lines": [
+    "-23.2 = x"
+   ]
+  },
+  {
+   "begin": "314.120",
+   "children": [],
+   "end": "314.360",
+   "id": "f000100",
+   "language": "eng",
+   "lines": [
+    "So:"
+   ]
+  },
+  {
+   "begin": "314.360",
+   "children": [],
+   "end": "315.520",
+   "id": "f000101",
+   "language": "eng",
+   "lines": [
+    "x = -23.2"
+   ]
+  },
+  {
+   "begin": "315.520",
+   "children": [],
+   "end": "316.880",
+   "id": "f000102",
+   "language": "eng",
+   "lines": [
+    "Concept:"
+   ]
+  },
+  {
+   "begin": "316.880",
+   "children": [],
+   "end": "319.320",
+   "id": "f000103",
+   "language": "eng",
+   "lines": [
+    "Isolate, isolate, isolate."
+   ]
+  },
+  {
+   "begin": "319.320",
+   "children": [],
+   "end": "323.200",
+   "id": "f000104",
+   "language": "eng",
+   "lines": [
+    "The key to solving many equations is to get the variable alone on one side of the equation."
+   ]
+  },
+  {
+   "begin": "323.200",
+   "children": [],
+   "end": "326.160",
+   "id": "f000105",
+   "language": "eng",
+   "lines": [
+    "Problem 3.4"
+   ]
+  },
+  {
+   "begin": "326.160",
+   "children": [],
+   "end": "328.680",
+   "id": "f000106",
+   "language": "eng",
+   "lines": [
+    "My sister has three times as many friends as I do."
+   ]
+  },
+  {
+   "begin": "328.680",
+   "children": [],
+   "end": "331.800",
+   "id": "f000107",
+   "language": "eng",
+   "lines": [
+    "She has 15 friends, so how many friends do I have?"
+   ]
+  },
+  {
+   "begin": "331.800",
+   "children": [],
+   "end": "334.440",
+   "id": "f000108",
+   "language": "eng",
+   "lines": [
+    "Solution for Problem 3.4:"
+   ]
+  },
+  {
+   "begin": "334.440",
+   "children": [],
+   "end": "342.480",
+   "id": "f000109",
+   "language": "eng",
+   "lines": [
+    "Since she has 3 times as many friends as I have, we can find how many friends I have by dividing her 15 friends into 3 equal groups."
+   ]
+  },
+  {
+   "begin": "342.480",
+   "children": [],
+   "end": "343.000",
+   "id": "f000110",
+   "language": "eng",
+   "lines": [
+    "Since:"
+   ]
+  },
+  {
+   "begin": "343.000",
+   "children": [],
+   "end": "345.240",
+   "id": "f000111",
+   "language": "eng",
+   "lines": [
+    "15 / 3 = 5"
+   ]
+  },
+  {
+   "begin": "345.240",
+   "children": [],
+   "end": "347.680",
+   "id": "f000112",
+   "language": "eng",
+   "lines": [
+    "we see that I have just 5 friends."
+   ]
+  },
+  {
+   "begin": "347.680",
+   "children": [],
+   "end": "352.400",
+   "id": "f000113",
+   "language": "eng",
+   "lines": [
+    "Just as with Problem 3.1, this example describes a simple linear equation."
+   ]
+  },
+  {
+   "begin": "352.400",
+   "children": [],
+   "end": "358.800",
+   "id": "f000114",
+   "language": "eng",
+   "lines": [
+    "If we let the number of friends I have be (x), then my sister has (3x) friends because she has 3 times as many as I do."
+   ]
+  },
+  {
+   "begin": "358.800",
+   "children": [],
+   "end": "363.920",
+   "id": "f000115",
+   "language": "eng",
+   "lines": [
+    "We also know she has 15 friends, so (3x) and 15 must be equal:"
+   ]
+  },
+  {
+   "begin": "363.920",
+   "children": [],
+   "end": "365.400",
+   "id": "f000116",
+   "language": "eng",
+   "lines": [
+    "3x = 15"
+   ]
+  },
+  {
+   "begin": "365.400",
+   "children": [],
+   "end": "368.480",
+   "id": "f000117",
+   "language": "eng",
+   "lines": [
+    "Problem 3.5"
+   ]
+  },
+  {
+   "begin": "368.480",
+   "children": [],
+   "end": "369.800",
+   "id": "f000118",
+   "language": "eng",
+   "lines": [
+    "Solve the equation:"
+   ]
+  },
+  {
+   "begin": "369.800",
+   "children": [],
+   "end": "371.080",
+   "id": "f000119",
+   "language": "eng",
+   "lines": [
+    "3x = 15"
+   ]
+  },
+  {
+   "begin": "371.080",
+   "children": [],
+   "end": "372.720",
+   "id": "f000120",
+   "language": "eng",
+   "lines": [
+    "Solution for Problem 3.5:"
+   ]
+  },
+  {
+   "begin": "372.720",
+   "children": [],
+   "end": "375.600",
+   "id": "f000121",
+   "language": "eng",
+   "lines": [
+    "We can again simply reason our way to the solution."
+   ]
+  },
+  {
+   "begin": "375.600",
+   "children": [],
+   "end": "379.000",
+   "id": "f000122",
+   "language": "eng",
+   "lines": [
+    "We seek the number that, when multiplied by 3, gives us 15."
+   ]
+  },
+  {
+   "begin": "379.000",
+   "children": [],
+   "end": "379.920",
+   "id": "f000123",
+   "language": "eng",
+   "lines": [
+    "Since:"
+   ]
+  },
+  {
+   "begin": "379.920",
+   "children": [],
+   "end": "381.600",
+   "id": "f000124",
+   "language": "eng",
+   "lines": [
+    "15 = 3 \\times 5"
+   ]
+  },
+  {
+   "begin": "381.600",
+   "children": [],
+   "end": "383.320",
+   "id": "f000125",
+   "language": "eng",
+   "lines": [
+    "the number we are looking for is 5."
+   ]
+  },
+  {
+   "begin": "383.320",
+   "children": [],
+   "end": "387.880",
+   "id": "f000126",
+   "language": "eng",
+   "lines": [
+    "To use algebra to find (x), we divide both sides of the equation by 3."
+   ]
+  },
+  {
+   "begin": "387.880",
+   "children": [],
+   "end": "390.400",
+   "id": "f000127",
+   "language": "eng",
+   "lines": [
+    "This leaves (x) alone on the left:"
+   ]
+  },
+  {
+   "begin": "390.400",
+   "children": [],
+   "end": "392.440",
+   "id": "f000128",
+   "language": "eng",
+   "lines": [
+    "\\frac{3x}{3} = \\frac{15}{3}"
+   ]
+  },
+  {
+   "begin": "392.440",
+   "children": [],
+   "end": "393.360",
+   "id": "f000129",
+   "language": "eng",
+   "lines": [
+    "Since:"
+   ]
+  },
+  {
+   "begin": "393.360",
+   "children": [],
+   "end": "395.240",
+   "id": "f000130",
+   "language": "eng",
+   "lines": [
+    "\\frac{3x}{3} = x"
+   ]
+  },
+  {
+   "begin": "395.240",
+   "children": [],
+   "end": "395.840",
+   "id": "f000131",
+   "language": "eng",
+   "lines": [
+    "and:"
+   ]
+  },
+  {
+   "begin": "395.840",
+   "children": [],
+   "end": "398.880",
+   "id": "f000132",
+   "language": "eng",
+   "lines": [
+    "\\frac{15}{3} = 5"
+   ]
+  },
+  {
+   "begin": "398.880",
+   "children": [],
+   "end": "399.320",
+   "id": "f000133",
+   "language": "eng",
+   "lines": [
+    "we have:"
+   ]
+  },
+  {
+   "begin": "399.320",
+   "children": [],
+   "end": "401.440",
+   "id": "f000134",
+   "language": "eng",
+   "lines": [
+    "x = 5"
+   ]
+  },
+  {
+   "begin": "401.440",
+   "children": [],
+   "end": "406.520",
+   "id": "f000135",
+   "language": "eng",
+   "lines": [
+    "In this solution we used division to change the coefficient of (x) from 3 to 1."
+   ]
+  },
+  {
+   "begin": "406.520",
+   "children": [],
+   "end": "414.400",
+   "id": "f000136",
+   "language": "eng",
+   "lines": [
+    "We could also have viewed this as multiplying both sides of the equation by the reciprocal of the coefficient of (x), or (1/3)."
+   ]
+  },
+  {
+   "begin": "414.400",
+   "children": [],
+   "end": "415.960",
+   "id": "f000137",
+   "language": "eng",
+   "lines": [
+    "Important:"
+   ]
+  },
+  {
+   "begin": "415.960",
+   "children": [],
+   "end": "425.360",
+   "id": "f000138",
+   "language": "eng",
+   "lines": [
+    "When the variable in a linear equation has a coefficient besides 1, we can multiply both sides of the equation by the reciprocal of the variable\u2019s coefficient to help isolate the variable."
+   ]
+  },
+  {
+   "begin": "425.360",
+   "children": [],
+   "end": "426.760",
+   "id": "f000139",
+   "language": "eng",
+   "lines": [
+    "Problem 3.6"
+   ]
+  },
+  {
+   "begin": "426.760",
+   "children": [],
+   "end": "427.760",
+   "id": "f000140",
+   "language": "eng",
+   "lines": [
+    "Solve the following equations:"
+   ]
+  },
+  {
+   "begin": "427.760",
+   "children": [],
+   "end": "428.280",
+   "id": "f000141",
+   "language": "eng",
+   "lines": [
+    "(a)"
+   ]
+  },
+  {
+   "begin": "428.280",
+   "children": [],
+   "end": "429.600",
+   "id": "f000142",
+   "language": "eng",
+   "lines": [
+    "4x = 20"
+   ]
+  },
+  {
+   "begin": "429.600",
+   "children": [],
+   "end": "429.960",
+   "id": "f000143",
+   "language": "eng",
+   "lines": [
+    "(b)"
+   ]
+  },
+  {
+   "begin": "429.960",
+   "children": [],
+   "end": "430.960",
+   "id": "f000144",
+   "language": "eng",
+   "lines": [
+    "3z = -8"
+   ]
+  },
+  {
+   "begin": "430.960",
+   "children": [],
+   "end": "431.240",
+   "id": "f000145",
+   "language": "eng",
+   "lines": [
+    "(c)"
+   ]
+  },
+  {
+   "begin": "431.240",
+   "children": [],
+   "end": "432.600",
+   "id": "f000146",
+   "language": "eng",
+   "lines": [
+    "15 = -2y"
+   ]
+  },
+  {
+   "begin": "432.600",
+   "children": [],
+   "end": "433.520",
+   "id": "f000147",
+   "language": "eng",
+   "lines": [
+    "(d)"
+   ]
+  },
+  {
+   "begin": "433.520",
+   "children": [],
+   "end": "436.120",
+   "id": "f000148",
+   "language": "eng",
+   "lines": [
+    "\\frac{a}{9} = \\frac{2}{3}"
+   ]
+  },
+  {
+   "begin": "436.120",
+   "children": [],
+   "end": "436.760",
+   "id": "f000149",
+   "language": "eng",
+   "lines": [
+    "(e)"
+   ]
+  },
+  {
+   "begin": "436.760",
+   "children": [],
+   "end": "438.800",
+   "id": "f000150",
+   "language": "eng",
+   "lines": [
+    "-\\frac{2r}{5} = 12"
+   ]
+  },
+  {
+   "begin": "438.800",
+   "children": [],
+   "end": "440.640",
+   "id": "f000151",
+   "language": "eng",
+   "lines": [
+    "Solution for Problem 3.6:"
+   ]
+  },
+  {
+   "begin": "440.640",
+   "children": [],
+   "end": "441.160",
+   "id": "f000152",
+   "language": "eng",
+   "lines": [
+    "(a)"
+   ]
+  },
+  {
+   "begin": "441.160",
+   "children": [],
+   "end": "443.880",
+   "id": "f000153",
+   "language": "eng",
+   "lines": [
+    "We isolate (x) by dividing both sides of the equation by 4:"
+   ]
+  },
+  {
+   "begin": "443.880",
+   "children": [],
+   "end": "446.560",
+   "id": "f000154",
+   "language": "eng",
+   "lines": [
+    "\\frac{4x}{4} = \\frac{20}{4}"
+   ]
+  },
+  {
+   "begin": "446.560",
+   "children": [],
+   "end": "447.360",
+   "id": "f000155",
+   "language": "eng",
+   "lines": [
+    "Since:"
+   ]
+  },
+  {
+   "begin": "447.360",
+   "children": [],
+   "end": "449.080",
+   "id": "f000156",
+   "language": "eng",
+   "lines": [
+    "\\frac{4x}{4} = x"
+   ]
+  },
+  {
+   "begin": "449.080",
+   "children": [],
+   "end": "449.680",
+   "id": "f000157",
+   "language": "eng",
+   "lines": [
+    "and:"
+   ]
+  },
+  {
+   "begin": "449.680",
+   "children": [],
+   "end": "450.600",
+   "id": "f000158",
+   "language": "eng",
+   "lines": [
+    "\\frac{20}{4} = 5"
+   ]
+  },
+  {
+   "begin": "450.600",
+   "children": [],
+   "end": "450.840",
+   "id": "f000159",
+   "language": "eng",
+   "lines": [
+    "we have:"
+   ]
+  },
+  {
+   "begin": "450.840",
+   "children": [],
+   "end": "451.640",
+   "id": "f000160",
+   "language": "eng",
+   "lines": [
+    "x = 5"
+   ]
+  },
+  {
+   "begin": "451.640",
+   "children": [],
+   "end": "452.400",
+   "id": "f000161",
+   "language": "eng",
+   "lines": [
+    "as our solution."
+   ]
+  },
+  {
+   "begin": "452.400",
+   "children": [],
+   "end": "453.080",
+   "id": "f000162",
+   "language": "eng",
+   "lines": [
+    "(b)"
+   ]
+  },
+  {
+   "begin": "453.080",
+   "children": [],
+   "end": "454.920",
+   "id": "f000163",
+   "language": "eng",
+   "lines": [
+    "We divide both sides by 3 to find:"
+   ]
+  },
+  {
+   "begin": "454.920",
+   "children": [],
+   "end": "456.280",
+   "id": "f000164",
+   "language": "eng",
+   "lines": [
+    "z = -\\frac{8}{3}"
+   ]
+  },
+  {
+   "begin": "456.280",
+   "children": [],
+   "end": "457.000",
+   "id": "f000165",
+   "language": "eng",
+   "lines": [
+    "(c)"
+   ]
+  },
+  {
+   "begin": "457.000",
+   "children": [],
+   "end": "459.920",
+   "id": "f000166",
+   "language": "eng",
+   "lines": [
+    "We divide both sides by (-2) to get:"
+   ]
+  },
+  {
+   "begin": "459.920",
+   "children": [],
+   "end": "462.160",
+   "id": "f000167",
+   "language": "eng",
+   "lines": [
+    "-\\frac{15}{2} = y"
+   ]
+  },
+  {
+   "begin": "462.160",
+   "children": [],
+   "end": "464.360",
+   "id": "f000168",
+   "language": "eng",
+   "lines": [
+    "So our solution is:"
+   ]
+  },
+  {
+   "begin": "464.360",
+   "children": [],
+   "end": "466.320",
+   "id": "f000169",
+   "language": "eng",
+   "lines": [
+    "y = -\\frac{15}{2}"
+   ]
+  },
+  {
+   "begin": "466.320",
+   "children": [],
+   "end": "466.320",
+   "id": "f000170",
+   "language": "eng",
+   "lines": [
+    "(d)"
+   ]
+  },
+  {
+   "begin": "466.320",
+   "children": [],
+   "end": "468.440",
+   "id": "f000171",
+   "language": "eng",
+   "lines": [
+    "We multiply both sides by 9 to find that:"
+   ]
+  },
+  {
+   "begin": "468.440",
+   "children": [],
+   "end": "471.560",
+   "id": "f000172",
+   "language": "eng",
+   "lines": [
+    "a = \\left(\\frac{2}{3}\\right)(9) = 6"
+   ]
+  },
+  {
+   "begin": "471.560",
+   "children": [],
+   "end": "472.720",
+   "id": "f000173",
+   "language": "eng",
+   "lines": [
+    "(e)"
+   ]
+  },
+  {
+   "begin": "472.720",
+   "children": [],
+   "end": "476.720",
+   "id": "f000174",
+   "language": "eng",
+   "lines": [
+    "We wish to get rid of the coefficient of (r), so we multiply by the reciprocal of the coefficient:"
+   ]
+  },
+  {
+   "begin": "476.720",
+   "children": [],
+   "end": "480.040",
+   "id": "f000175",
+   "language": "eng",
+   "lines": [
+    "\\left(-\\frac{5}{2}\\right)\\left(-\\frac{2r}{5}\\right)"
+   ]
+  },
+  {
+   "begin": "480.040",
+   "children": [],
+   "end": "481.960",
+   "id": "f000176",
+   "language": "eng",
+   "lines": [
+    "\\left(-\\frac{5}{2}\\right)12"
+   ]
+  },
+  {
+   "begin": "481.960",
+   "children": [],
+   "end": "487.200",
+   "id": "f000177",
+   "language": "eng",
+   "lines": [
+    "Make sure you see why we must multiply by (-\\frac{5}{2}), not just (\\frac{5}{2})."
+   ]
+  },
+  {
+   "begin": "487.200",
+   "children": [],
+   "end": "489.840",
+   "id": "f000178",
+   "language": "eng",
+   "lines": [
+    "On the left we have only (r) remaining, since:"
+   ]
+  },
+  {
+   "begin": "489.840",
+   "children": [],
+   "end": "493.680",
+   "id": "f000179",
+   "language": "eng",
+   "lines": [
+    "\\left(-\\frac{5}{2}\\right)\\left(-\\frac{2}{5}\\right) = 1"
+   ]
+  },
+  {
+   "begin": "493.680",
+   "children": [],
+   "end": "495.320",
+   "id": "f000180",
+   "language": "eng",
+   "lines": [
+    "Therefore, we find:"
+   ]
+  },
+  {
+   "begin": "495.320",
+   "children": [],
+   "end": "498.080",
+   "id": "f000181",
+   "language": "eng",
+   "lines": [
+    "r = \\left(-\\frac{5}{2}\\right)12 = -30"
+   ]
+  },
+  {
+   "begin": "498.080",
+   "children": [],
+   "end": "498.880",
+   "id": "f000182",
+   "language": "eng",
+   "lines": [
+    "Exercises"
+   ]
+  },
+  {
+   "begin": "498.880",
+   "children": [],
+   "end": "501.600",
+   "id": "f000183",
+   "language": "eng",
+   "lines": [
+    "3.1.1 Solve each of the following equations:"
+   ]
+  },
+  {
+   "begin": "501.600",
+   "children": [],
+   "end": "502.840",
+   "id": "f000184",
+   "language": "eng",
+   "lines": [
+    "(a)"
+   ]
+  },
+  {
+   "begin": "502.840",
+   "children": [],
+   "end": "504.120",
+   "id": "f000185",
+   "language": "eng",
+   "lines": [
+    "x - 7 = 14"
+   ]
+  },
+  {
+   "begin": "504.120",
+   "children": [],
+   "end": "504.760",
+   "id": "f000186",
+   "language": "eng",
+   "lines": [
+    "(b)"
+   ]
+  },
+  {
+   "begin": "504.760",
+   "children": [],
+   "end": "506.720",
+   "id": "f000187",
+   "language": "eng",
+   "lines": [
+    "19 - 3 = 2 + r"
+   ]
+  },
+  {
+   "begin": "506.720",
+   "children": [],
+   "end": "507.760",
+   "id": "f000188",
+   "language": "eng",
+   "lines": [
+    "(c)"
+   ]
+  },
+  {
+   "begin": "507.760",
+   "children": [],
+   "end": "510.080",
+   "id": "f000189",
+   "language": "eng",
+   "lines": [
+    "-3 + y = 7 - 4.5"
+   ]
+  },
+  {
+   "begin": "510.080",
+   "children": [],
+   "end": "510.360",
+   "id": "f000190",
+   "language": "eng",
+   "lines": [
+    "(d)"
+   ]
+  },
+  {
+   "begin": "510.360",
+   "children": [],
+   "end": "514.040",
+   "id": "f000191",
+   "language": "eng",
+   "lines": [
+    "\\frac{1}{3} - 3 = \\frac{2}{3} + x"
+   ]
+  },
+  {
+   "begin": "514.040",
+   "children": [],
+   "end": "517.040",
+   "id": "f000192",
+   "language": "eng",
+   "lines": [
+    "3.1.2 Solve each of the following equations:"
+   ]
+  },
+  {
+   "begin": "517.040",
+   "children": [],
+   "end": "517.680",
+   "id": "f000193",
+   "language": "eng",
+   "lines": [
+    "(a)"
+   ]
+  },
+  {
+   "begin": "517.680",
+   "children": [],
+   "end": "518.920",
+   "id": "f000194",
+   "language": "eng",
+   "lines": [
+    "3x = 24"
+   ]
+  },
+  {
+   "begin": "518.920",
+   "children": [],
+   "end": "519.440",
+   "id": "f000195",
+   "language": "eng",
+   "lines": [
+    "(b)"
+   ]
+  },
+  {
+   "begin": "519.440",
+   "children": [],
+   "end": "521.040",
+   "id": "f000196",
+   "language": "eng",
+   "lines": [
+    "-1.2 = 2r"
+   ]
+  },
+  {
+   "begin": "521.040",
+   "children": [],
+   "end": "521.680",
+   "id": "f000197",
+   "language": "eng",
+   "lines": [
+    "(c)"
+   ]
+  },
+  {
+   "begin": "521.680",
+   "children": [],
+   "end": "523.680",
+   "id": "f000198",
+   "language": "eng",
+   "lines": [
+    "\\frac{y}{3} = \\frac{2}{9}"
+   ]
+  },
+  {
+   "begin": "523.680",
+   "children": [],
+   "end": "523.680",
+   "id": "f000199",
+   "language": "eng",
+   "lines": [
+    "(d)"
+   ]
+  },
+  {
+   "begin": "523.680",
+   "children": [],
+   "end": "525.240",
+   "id": "f000200",
+   "language": "eng",
+   "lines": [
+    "-\\frac{3s}{8} = -6"
+   ]
+  },
+  {
+   "begin": "525.240",
+   "children": [],
+   "end": "526.960",
+   "id": "f000201",
+   "language": "eng",
+   "lines": [
+    "3.1.3"
+   ]
+  },
+  {
+   "begin": "526.960",
+   "children": [],
+   "end": "527.800",
+   "id": "f000202",
+   "language": "eng",
+   "lines": [
+    "Find (x) if:"
+   ]
+  },
+  {
+   "begin": "527.800",
+   "children": [],
+   "end": "529.640",
+   "id": "f000203",
+   "language": "eng",
+   "lines": [
+    "\\frac{x - 1}{3} = 5"
+   ]
+  },
+  {
+   "begin": "529.640",
+   "children": [],
+   "end": "530.960",
+   "id": "f000204",
+   "language": "eng",
+   "lines": [
+    "Hints: 54"
+   ]
+  },
+  {
+   "begin": "530.960",
+   "children": [],
+   "end": "531.400",
+   "id": "f000205",
+   "language": "eng",
+   "lines": [
+    "3.1.4"
+   ]
+  },
+  {
+   "begin": "531.400",
+   "children": [],
+   "end": "532.120",
+   "id": "f000206",
+   "language": "eng",
+   "lines": [
+    "Find (r) if:"
+   ]
+  },
+  {
+   "begin": "532.120",
+   "children": [],
+   "end": "533.640",
+   "id": "f000207",
+   "language": "eng",
+   "lines": [
+    "3(r - 5) = 24"
+   ]
+  },
+  {
+   "begin": "533.640",
+   "children": [],
+   "end": "535.280",
+   "id": "f000208",
+   "language": "eng",
+   "lines": [
+    "3.1.5\u2605"
+   ]
+  },
+  {
+   "begin": "535.280",
+   "children": [],
+   "end": "537.560",
+   "id": "f000209",
+   "language": "eng",
+   "lines": [
+    "Find (a) if (x = 3) is a solution to the equation:"
+   ]
+  },
+  {
+   "begin": "537.560",
+   "children": [],
+   "end": "538.760",
+   "id": "f000210",
+   "language": "eng",
+   "lines": [
+    "x/a = 7"
+   ]
+  },
+  {
+   "begin": "538.760",
+   "children": [],
+   "end": "539.640",
+   "id": "f000211",
+   "language": "eng",
+   "lines": [
+    "Hints: 48"
+   ]
+  }
+ ]
+}
